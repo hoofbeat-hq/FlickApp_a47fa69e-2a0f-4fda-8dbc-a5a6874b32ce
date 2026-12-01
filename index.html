@@ -19,18 +19,18 @@
             --border: #2c3a40;
             --text: #f1f6f6;
             --muted: #8aa0a3;
-            --training: #22d3c5;
-            --training-dark: #18b0a4;
-            --training-ink: #062421;
-            --training-soft: rgba(34, 211, 197, 0.15);
-            --zorg: #ff5964;
-            --zorg-dark: #e0404c;
-            --zorg-ink: #ffffff;
-            --zorg-soft: rgba(255, 89, 100, 0.15);
+            --training: #4ade80;
+            --training-dark: #2eb862;
+            --training-ink: #052611;
+            --training-soft: rgba(74, 222, 128, 0.15);
+            --zorg: #5bc0eb;
+            --zorg-dark: #3aa6d4;
+            --zorg-ink: #06202b;
+            --zorg-soft: rgba(91, 192, 235, 0.15);
             --yellow: #ffd23f;
             --yellow-soft: rgba(255, 210, 63, 0.15);
             --purple: #9b5de5;
-            --export: #22d3c5;
+            --export: var(--training);
             --danger: #ff5964;
         }
 
@@ -47,7 +47,7 @@
             min-height: 100vh;
             margin: 0;
             padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
-            background: radial-gradient(circle at 85% -10%, rgba(34, 211, 197, 0.18), transparent 45%), var(--bg);
+            background: radial-gradient(circle at 85% -10%, rgba(74, 222, 128, 0.16), transparent 45%), var(--bg);
             background-attachment: fixed;
             color: var(--text);
         }
@@ -550,7 +550,7 @@
 
             .tag.care-tag {
                 background-color: var(--zorg-soft);
-                color: #ff8a92;
+                color: #8ad3f5;
             }
 
             .tag.duration-tag {

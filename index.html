@@ -1,765 +1,1109 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0f1417">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>FlickApp</title>
-  <style>
-    :root {
-      color-scheme: dark;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f1417">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="apple-touch-icon.png">
+    <link rel="shortcut icon" href="apple-touch-icon.png">
+    <title>FlickApp</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0f1417;
+            --surface: #182024;
+            --surface-2: #212b30;
+            --border: #2c3a40;
+            --text: #f1f6f6;
+            --muted: #8aa0a3;
+            --training: #22d3c5;
+            --training-dark: #18b0a4;
+            --training-ink: #062421;
+            --training-soft: rgba(34, 211, 197, 0.15);
+            --zorg: #ff5964;
+            --zorg-dark: #e0404c;
+            --zorg-ink: #ffffff;
+            --zorg-soft: rgba(255, 89, 100, 0.15);
+            --yellow: #ffd23f;
+            --yellow-soft: rgba(255, 210, 63, 0.15);
+            --purple: #9b5de5;
+            --export: #22d3c5;
+            --danger: #ff5964;
+        }
 
-      --bg: #0f1417;
-      --surface: #182024;
-      --surface-2: #212b30;
-      --border: #2c3a40;
-      --text: #f1f6f6;
-      --muted: #8aa0a3;
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-      --training: #22d3c5;
-      --training-dark: #18b0a4;
-      --training-ink: #062421;
-      --training-soft: rgba(34, 211, 197, 0.15);
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+            background: radial-gradient(circle at 85% -10%, rgba(34, 211, 197, 0.18), transparent 45%), var(--bg);
+            background-attachment: fixed;
+            color: var(--text);
+        }
 
-      --zorg: #ff5964;
-      --zorg-dark: #e0404c;
-      --zorg-ink: #ffffff;
-      --zorg-soft: rgba(255, 89, 100, 0.15);
+        /* Header */
+        .app-header {
+            width: 100%;
+            max-width: 350px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 6px 0 14px;
+        }
 
-      --yellow: #ffd23f;
-      --yellow-soft: rgba(255, 210, 63, 0.15);
-      --purple: #9b5de5;
-      --export: #22d3c5;
-      --danger: #ff5964;
-    }
+        .app-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            border: 2px solid var(--training);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        .app-title {
+            margin: 0;
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
-      background:
-        radial-gradient(circle at 85% -10%, rgba(34, 211, 197, 0.18), transparent 45%),
-        var(--bg);
-      background-attachment: fixed;
-      color: var(--text);
-    }
+            .app-title span {
+                color: var(--training);
+            }
 
-    /* Header */
-    .app-header {
-      width: 100%;
-      max-width: 350px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 6px 0 14px;
-    }
-    .app-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      border: 2px solid var(--training);
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-    .app-title { margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
-    .app-title span { color: var(--training); }
-    #app-version { font-size: 0.7rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+        #app-version {
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
 
-    /* Statistieken deze week */
-    .stats {
-      width: 100%;
-      max-width: 350px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 8px 9px;
-      text-align: center;
-    }
-    .stat-num { font-size: 1.9rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-    .stat-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 5px; font-weight: 700; }
-    .stat.s-training .stat-num { color: var(--training); }
-    .stat.s-minutes .stat-num { color: var(--yellow); }
-    .stat.s-zorg .stat-num { color: var(--zorg); }
-    .stats-title {
-      width: 100%; max-width: 350px; font-size: 0.7rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px 2px;
-    }
+        /* Statistieken (Swipeable Week / Maand) */
+        .stats-header {
+            width: 100%;
+            max-width: 350px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 0 6px 2px;
+            padding-right: 4px;
+        }
 
-    /* Invoerkaart */
-    .card {
-      background: var(--surface);
-      width: 100%;
-      max-width: 350px;
-      padding: 14px;
-      border-radius: 18px;
-      margin-bottom: 22px;
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--mode);
-      --mode: var(--training);
-      --mode-dark: var(--training-dark);
-      --mode-ink: var(--training-ink);
-      --mode-soft: var(--training-soft);
-    }
-    .card[data-mode="zorg"] {
-      --mode: var(--zorg);
-      --mode-dark: var(--zorg-dark);
-      --mode-ink: var(--zorg-ink);
-      --mode-soft: var(--zorg-soft);
-    }
+        .stats-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
 
-    .tabs {
-      display: flex;
-      gap: 4px;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-    .tab {
-      flex: 1;
-      padding: 11px 6px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--muted);
-    }
-    .tab.active[data-tab="training"] { background: var(--training); color: var(--training-ink); }
-    .tab.active[data-tab="zorg"] { background: var(--zorg); color: var(--zorg-ink); }
+        .stats-dots {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
 
-    .section { display: block; }
-    .hidden { display: none !important; }
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--border);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
 
-    .checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+            .dot.active {
+                width: 16px;
+                background: var(--training);
+            }
 
-    .checkbox-label {
-      display: flex;
-      align-items: center;
-      font-size: 1.05rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-    .checkbox-label:has(input:checked) { border-color: var(--mode); background: var(--mode-soft); }
-    .checkbox-label input[type="checkbox"] { width: 20px; height: 20px; margin: 0 10px 0 0; accent-color: var(--mode); }
-    .activity-icon { margin-right: 8px; font-size: 1.15rem; }
+        .stats-carousel {
+            width: 100%;
+            max-width: 350px;
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            margin-bottom: 14px;
+            border-radius: 14px;
+        }
 
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .field label { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+            .stats-carousel::-webkit-scrollbar {
+                display: none;
+            }
 
-    input[type="date"], input[type="text"], textarea, select {
-      width: 100%;
-      padding: 11px 12px;
-      font-size: 1rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      background-color: var(--surface-2);
-      color: var(--text);
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--mode); }
-    input::placeholder, textarea::placeholder { color: #5d7478; }
-    textarea { resize: vertical; min-height: 54px; }
+        .stats-page {
+            flex: 0 0 100%;
+            width: 100%;
+            scroll-snap-align: start;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
 
-    button {
-      padding: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: white;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease;
-      font-family: inherit;
-    }
-    button:active { transform: scale(0.98); }
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 8px 9px;
+            text-align: center;
+        }
 
-    .btn-save {
-      width: 100%;
-      padding: 14px;
-      background-color: var(--mode);
-      color: var(--mode-ink);
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .btn-save:active { background-color: var(--mode-dark); }
-    .btn-export { background-color: var(--export); color: var(--training-ink); }
-    .btn-import { background-color: var(--purple); }
-    .btn-clear { background-color: transparent; color: var(--danger); border: 1px solid var(--danger); }
+        .stat-num {
+            font-size: 1.9rem;
+            font-weight: 800;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
 
-    details.more { margin-top: 12px; }
-    details.more summary { font-size: 0.8rem; font-weight: 600; color: var(--muted); cursor: pointer; padding: 6px 2px; }
-    .button-group { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-top: 5px;
+            font-weight: 700;
+        }
 
-    #last-export-info { margin-top: 8px; font-size: 0.78rem; color: var(--muted); text-align: center; line-height: 1.4; }
-    #last-export-info strong { display: block; margin-top: 4px; }
+        .stat.s-training .stat-num {
+            color: var(--training);
+        }
 
-    /* Historiek */
-    .history-container { width: 100%; max-width: 350px; flex-grow: 1; }
+        .stat.s-minutes .stat-num {
+            color: var(--yellow);
+        }
 
-    .filters { display: flex; gap: 6px; margin-bottom: 12px; }
-    .filter {
-      flex: 1;
-      padding: 9px 4px;
-      font-size: 0.85rem;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .filter.active[data-filter="all"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-    .filter.active[data-filter="training"] { background: var(--training); color: var(--training-ink); border-color: var(--training); }
-    .filter.active[data-filter="zorg"] { background: var(--zorg); color: var(--zorg-ink); border-color: var(--zorg); }
+        .stat.s-zorg .stat-num {
+            color: var(--zorg);
+        }
 
-    .history-list { list-style-type: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+        /* Invoerkaart */
+        .card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 350px;
+            padding: 14px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--mode);
+            --mode: var(--training);
+            --mode-dark: var(--training-dark);
+            --mode-ink: var(--training-ink);
+            --mode-soft: var(--training-soft);
+        }
 
-    .history-item {
-      background: var(--surface);
-      padding: 12px 14px;
-      border-radius: 14px;
-      word-break: break-word;
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--training);
-    }
-    .history-item.cat-zorg { border-left-color: var(--zorg); background: linear-gradient(0deg, var(--zorg-soft), var(--zorg-soft)), var(--surface); }
-    .history-item.cat-beide { border-left-color: var(--zorg); }
+            .card[data-mode="zorg"] {
+                --mode: var(--zorg);
+                --mode-dark: var(--zorg-dark);
+                --mode-ink: var(--zorg-ink);
+                --mode-soft: var(--zorg-soft);
+            }
 
-    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; gap: 8px; }
-    .badge {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .badge.training { background: var(--training); color: var(--training-ink); }
-    .badge.zorg { background: var(--zorg); color: var(--zorg-ink); }
-    .badge.beide { background: linear-gradient(90deg, var(--training), var(--zorg)); color: #fff; }
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--bg);
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
 
-    .timestamp { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+        .tab {
+            flex: 1;
+            padding: 11px 6px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--muted);
+        }
 
-    .activity-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      background-color: var(--training-soft);
-      color: var(--training);
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .tag.care-tag { background-color: var(--zorg-soft); color: #ff8a92; }
-    .tag.duration-tag { background-color: var(--yellow-soft); color: var(--yellow); }
+            .tab.active[data-tab="training"] {
+                background: var(--training);
+                color: var(--training-ink);
+            }
 
-    .entry-note { margin-top: 8px; font-size: 0.9rem; color: #cfdcde; white-space: pre-wrap; }
+            .tab.active[data-tab="zorg"] {
+                background: var(--zorg);
+                color: var(--zorg-ink);
+            }
 
-    .empty { color: var(--muted); text-align: center; padding: 16px; background: var(--surface); border-radius: 14px; border: 1px dashed var(--border); }
-  </style>
+        .section {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 11px 12px;
+            border-radius: 12px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+
+            .checkbox-label:has(input:checked) {
+                border-color: var(--mode);
+                background: var(--mode-soft);
+            }
+
+            .checkbox-label input[type="checkbox"] {
+                width: 20px;
+                height: 20px;
+                margin: 0 10px 0 0;
+                accent-color: var(--mode);
+            }
+
+        .activity-icon {
+            margin-right: 8px;
+            font-size: 1.15rem;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+            .field label {
+                font-size: 0.7rem;
+                color: var(--muted);
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+            }
+
+        input[type="date"], input[type="text"], textarea, select {
+            width: 100%;
+            padding: 11px 12px;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            background-color: var(--surface-2);
+            color: var(--text);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+            input:focus, textarea:focus, select:focus {
+                outline: none;
+                border-color: var(--mode);
+            }
+
+            input::placeholder, textarea::placeholder {
+                color: #5d7478;
+            }
+
+        textarea {
+            resize: vertical;
+            min-height: 54px;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+            font-family: inherit;
+        }
+
+            button:active {
+                transform: scale(0.98);
+            }
+
+        .btn-save {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--mode);
+            color: var(--mode-ink);
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+            .btn-save:active {
+                background-color: var(--mode-dark);
+            }
+
+        .btn-export {
+            background-color: var(--export);
+            color: var(--training-ink);
+        }
+
+        .btn-import {
+            background-color: var(--purple);
+        }
+
+        .btn-clear {
+            background-color: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        details.more {
+            margin-top: 12px;
+        }
+
+            details.more summary {
+                font-size: 0.8rem;
+                font-weight: 600;
+                color: var(--muted);
+                cursor: pointer;
+                padding: 6px 2px;
+            }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        #last-export-info {
+            margin-top: 8px;
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+            #last-export-info strong {
+                display: block;
+                margin-top: 4px;
+            }
+
+        /* Historiek */
+        .history-container {
+            width: 100%;
+            max-width: 350px;
+            flex-grow: 1;
+        }
+
+        .filters {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .filter {
+            flex: 1;
+            padding: 9px 4px;
+            font-size: 0.85rem;
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+            .filter.active[data-filter="all"] {
+                background: var(--text);
+                color: var(--bg);
+                border-color: var(--text);
+            }
+
+            .filter.active[data-filter="training"] {
+                background: var(--training);
+                color: var(--training-ink);
+                border-color: var(--training);
+            }
+
+            .filter.active[data-filter="zorg"] {
+                background: var(--zorg);
+                color: var(--zorg-ink);
+                border-color: var(--zorg);
+            }
+
+        .history-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-item {
+            background: var(--surface);
+            padding: 12px 14px;
+            border-radius: 14px;
+            word-break: break-word;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--training);
+        }
+
+            .history-item.cat-zorg {
+                border-left-color: var(--zorg);
+                background: linear-gradient(0deg, var(--zorg-soft), var(--zorg-soft)), var(--surface);
+            }
+
+            .history-item.cat-beide {
+                border-left-color: var(--zorg);
+            }
+
+        .item-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 9px;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+            .badge.training {
+                background: var(--training);
+                color: var(--training-ink);
+            }
+
+            .badge.zorg {
+                background: var(--zorg);
+                color: var(--zorg-ink);
+            }
+
+            .badge.beide {
+                background: linear-gradient(90deg, var(--training), var(--zorg));
+                color: #fff;
+            }
+
+        .timestamp {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .activity-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background-color: var(--training-soft);
+            color: var(--training);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+            .tag.care-tag {
+                background-color: var(--zorg-soft);
+                color: #ff8a92;
+            }
+
+            .tag.duration-tag {
+                background-color: var(--yellow-soft);
+                color: var(--yellow);
+            }
+
+        .entry-note {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #cfdcde;
+            white-space: pre-wrap;
+        }
+
+        .empty {
+            color: var(--muted);
+            text-align: center;
+            padding: 16px;
+            background: var(--surface);
+            border-radius: 14px;
+            border: 1px dashed var(--border);
+        }
+    </style>
 </head>
 <body>
 
-  <div class="app-header">
-    <img class="app-icon" src="apple-touch-icon.png" alt="" onerror="this.style.display='none'">
-    <div>
-      <h1 class="app-title">Flick<span>App</span></h1>
-      <div id="app-version">Versie 1.3</div>
-    </div>
-  </div>
-
-  <div class="stats-title">Deze week</div>
-  <div class="stats">
-    <div class="stat s-training"><div class="stat-num" id="stat-training">0</div><div class="stat-label">Trainingen</div></div>
-    <div class="stat s-minutes"><div class="stat-num" id="stat-minutes">0</div><div class="stat-label">Minuten</div></div>
-    <div class="stat s-zorg"><div class="stat-num" id="stat-zorg">0</div><div class="stat-label">Zorg</div></div>
-  </div>
-
-  <div class="card" id="card" data-mode="training">
-
-    <div class="tabs">
-      <button class="tab active" data-tab="training">🏇 Training</button>
-      <button class="tab" data-tab="zorg">🩺 Zorg</button>
+    <div class="app-header">
+        <img class="app-icon" src="apple-touch-icon.png" alt="" onerror="this.style.display='none'">
+        <div>
+            <h1 class="app-title">Flick<span>App</span></h1>
+            <div id="app-version">Versie 1.4</div>
+        </div>
     </div>
 
-    <!-- TRAINING -->
-    <div class="section" id="training-section">
-      <div class="checklist">
-        <label class="checkbox-label">
-          <input type="checkbox" name="training" value="Longeren">
-          <span class="activity-icon">🔄</span> Longeren
-        </label>
-        <label class="checkbox-label">
-          <input type="checkbox" name="training" value="Rijden">
-          <span class="activity-icon">🏇</span> Rijden
-        </label>
-        <label class="checkbox-label">
-          <input type="checkbox" name="training" value="Grondwerk">
-          <span class="activity-icon">👣</span> Grondwerk
-        </label>
-      </div>
+    <div class="stats-header">
+        <div class="stats-title" id="stats-period-title">Deze week</div>
+        <div class="stats-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+        </div>
     </div>
 
-    <!-- ZORG -->
-    <div class="section hidden" id="zorg-section">
-      <div class="checklist">
-        <label class="checkbox-label">
-          <input type="checkbox" name="zorg" value="Dierenarts">
-          <span class="activity-icon">🩺</span> Dierenarts
-        </label>
-        <label class="checkbox-label">
-          <input type="checkbox" name="zorg" value="Hoefsmid">
-          <span class="activity-icon">🔨</span> Hoefsmid
-        </label>
-        <label class="checkbox-label">
-          <input type="checkbox" name="zorg" value="Medicatie">
-          <span class="activity-icon">💊</span> Medicatie
-        </label>
-      </div>
+    <div class="stats-carousel" id="stats-carousel">
+        <!-- Pagina 1: Deze week -->
+        <div class="stats-page">
+            <div class="stat s-training"><div class="stat-num" id="stat-week-training">0</div><div class="stat-label">Trainingen</div></div>
+            <div class="stat s-minutes"><div class="stat-num" id="stat-week-minutes">0</div><div class="stat-label">Minuten</div></div>
+            <div class="stat s-zorg"><div class="stat-num" id="stat-week-zorg">0</div><div class="stat-label">Zorg</div></div>
+        </div>
+
+        <!-- Pagina 2: Deze maand -->
+        <div class="stats-page">
+            <div class="stat s-training"><div class="stat-num" id="stat-month-training">0</div><div class="stat-label">Trainingen</div></div>
+            <div class="stat s-minutes"><div class="stat-num" id="stat-month-minutes">0</div><div class="stat-label">Minuten</div></div>
+            <div class="stat s-zorg"><div class="stat-num" id="stat-month-zorg">0</div><div class="stat-label">Zorg</div></div>
+        </div>
     </div>
 
-    <div class="field">
-      <label for="date-picker">Date</label>
-      <input type="date" id="date-picker" />
+    <div class="card" id="card" data-mode="training">
+
+        <div class="tabs">
+            <button class="tab active" data-tab="training">🏇 Training</button>
+            <button class="tab" data-tab="zorg">🩺 Zorg</button>
+        </div>
+
+        <!-- TRAINING -->
+        <div class="section" id="training-section">
+            <div class="checklist">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="training" value="Longeren">
+                    <span class="activity-icon">🔄</span> Longeren
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="training" value="Rijden">
+                    <span class="activity-icon">🏇</span> Rijden
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="training" value="Grondwerk">
+                    <span class="activity-icon">👣</span> Grondwerk
+                </label>
+            </div>
+        </div>
+
+        <!-- ZORG -->
+        <div class="section hidden" id="zorg-section">
+            <div class="checklist">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="zorg" value="Dierenarts">
+                    <span class="activity-icon">🩺</span> Dierenarts
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="zorg" value="Hoefsmid">
+                    <span class="activity-icon">🔨</span> Hoefsmid
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="zorg" value="Medicatie">
+                    <span class="activity-icon">💊</span> Medicatie
+                </label>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="date-picker">Date</label>
+            <input type="date" id="date-picker" />
+        </div>
+
+        <!-- Alleen bij training -->
+        <div class="field" id="duration-group">
+            <label for="duration-select">Duration</label>
+            <select id="duration-select">
+                <option value="5">5 min</option>
+                <option value="10">10 min</option>
+                <option value="15">15 min</option>
+                <option value="20" selected>20 min</option>
+                <option value="25">25 min</option>
+                <option value="30">30 min</option>
+                <option value="35">35 min</option>
+                <option value="40">40 min</option>
+                <option value="45">45 min</option>
+                <option value="50">50 min</option>
+                <option value="55">55 min</option>
+                <option value="60">60 min (1 hr)</option>
+                <option value="75">75 min (1 hr 15m)</option>
+                <option value="90">90 min (1 hr 30m)</option>
+                <option value="120">120 min (2 hrs)</option>
+                <option value=">120">> 2 hrs</option>
+            </select>
+        </div>
+
+        <!-- Alleen bij zorg -->
+        <div class="field hidden" id="medication-group">
+            <label for="medication-input">Medicatie (naam & dosering)</label>
+            <input type="text" id="medication-input" placeholder="bv. Bute 2 g, 2x per dag" autocomplete="off" />
+        </div>
+        <div class="field hidden" id="note-group">
+            <label for="note-input">Notitie (optioneel)</label>
+            <textarea id="note-input" placeholder="bv. vaccinatie, nieuwe ijzers, controle over 6 weken..."></textarea>
+        </div>
+
+        <button id="save-btn" class="btn-save">Log training</button>
+
+        <details class="more">
+            <summary>Back-up & beheer</summary>
+            <div class="button-group">
+                <button id="export-btn" class="btn-export">Export History</button>
+                <button id="import-btn" class="btn-import">Import Backup</button>
+                <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;" />
+                <button id="clear-btn" class="btn-clear">Clear History</button>
+            </div>
+        </details>
+        <div id="last-export-info"></div>
     </div>
 
-    <!-- Alleen bij training -->
-    <div class="field" id="duration-group">
-      <label for="duration-select">Duration</label>
-      <select id="duration-select">
-        <option value="5">5 min</option>
-        <option value="10">10 min</option>
-        <option value="15">15 min</option>
-        <option value="20" selected>20 min</option>
-        <option value="25">25 min</option>
-        <option value="30">30 min</option>
-        <option value="35">35 min</option>
-        <option value="40">40 min</option>
-        <option value="45">45 min</option>
-        <option value="50">50 min</option>
-        <option value="55">55 min</option>
-        <option value="60">60 min (1 hr)</option>
-        <option value="75">75 min (1 hr 15m)</option>
-        <option value="90">90 min (1 hr 30m)</option>
-        <option value="120">120 min (2 hrs)</option>
-        <option value=">120">> 2 hrs</option>
-      </select>
+    <div class="history-container">
+        <div class="filters">
+            <button class="filter active" data-filter="all">Alles</button>
+            <button class="filter" data-filter="training">🏇 Training</button>
+            <button class="filter" data-filter="zorg">🩺 Zorg</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
     </div>
 
-    <!-- Alleen bij zorg -->
-    <div class="field hidden" id="medication-group">
-      <label for="medication-input">Medicatie (naam & dosering)</label>
-      <input type="text" id="medication-input" placeholder="bv. Bute 2 g, 2x per dag" autocomplete="off" />
-    </div>
-    <div class="field hidden" id="note-group">
-      <label for="note-input">Notitie (optioneel)</label>
-      <textarea id="note-input" placeholder="bv. vaccinatie, nieuwe ijzers, controle over 6 weken..."></textarea>
-    </div>
+    <script>
+            document.addEventListener("DOMContentLoaded", () => {
+              const card = document.getElementById("card");
+              const tabs = document.querySelectorAll(".tab");
+              const filters = document.querySelectorAll(".filter");
+              const trainingSection = document.getElementById("training-section");
+              const zorgSection = document.getElementById("zorg-section");
+              const trainingBoxes = document.querySelectorAll('input[name="training"]');
+              const zorgBoxes = document.querySelectorAll('input[name="zorg"]');
+              const datePicker = document.getElementById("date-picker");
+              const durationGroup = document.getElementById("duration-group");
+              const durationSelect = document.getElementById("duration-select");
+              const medicationGroup = document.getElementById("medication-group");
+              const medicationInput = document.getElementById("medication-input");
+              const noteGroup = document.getElementById("note-group");
+              const noteInput = document.getElementById("note-input");
+              const saveButton = document.getElementById("save-btn");
+              const exportButton = document.getElementById("export-btn");
+              const importButton = document.getElementById("import-btn");
+              const importFileInput = document.getElementById("import-file-input");
+              const clearButton = document.getElementById("clear-btn");
+              const historyList = document.getElementById("history-list");
+              const lastExportInfo = document.getElementById("last-export-info");
 
-    <button id="save-btn" class="btn-save">Log training</button>
+              // Statistieken elementen
+              const statsCarousel = document.getElementById("stats-carousel");
+              const statsPeriodTitle = document.getElementById("stats-period-title");
+              const statsDots = document.querySelectorAll(".dot");
+              const statWeekTraining = document.getElementById("stat-week-training");
+              const statWeekMinutes = document.getElementById("stat-week-minutes");
+              const statWeekZorg = document.getElementById("stat-week-zorg");
+              const statMonthTraining = document.getElementById("stat-month-training");
+              const statMonthMinutes = document.getElementById("stat-month-minutes");
+              const statMonthZorg = document.getElementById("stat-month-zorg");
 
-    <details class="more">
-      <summary>Back-up & beheer</summary>
-      <div class="button-group">
-        <button id="export-btn" class="btn-export">Export History</button>
-        <button id="import-btn" class="btn-import">Import Backup</button>
-        <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;" />
-        <button id="clear-btn" class="btn-clear">Clear History</button>
-      </div>
-    </details>
-    <div id="last-export-info"></div>
-  </div>
+              const TRAINING = ["Longeren", "Rijden", "Grondwerk"];
+              const CARE = ["Dierenarts", "Hoefsmid", "Medicatie"];
 
-  <div class="history-container">
-    <div class="filters">
-      <button class="filter active" data-filter="all">Alles</button>
-      <button class="filter" data-filter="training">🏇 Training</button>
-      <button class="filter" data-filter="zorg">🩺 Zorg</button>
-    </div>
-    <ul id="history-list" class="history-list"></ul>
-  </div>
+              let mode = "training";
+              let historyFilter = "all";
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const card = document.getElementById("card");
-      const tabs = document.querySelectorAll(".tab");
-      const filters = document.querySelectorAll(".filter");
-      const trainingSection = document.getElementById("training-section");
-      const zorgSection = document.getElementById("zorg-section");
-      const trainingBoxes = document.querySelectorAll('input[name="training"]');
-      const zorgBoxes = document.querySelectorAll('input[name="zorg"]');
-      const datePicker = document.getElementById("date-picker");
-      const durationGroup = document.getElementById("duration-group");
-      const durationSelect = document.getElementById("duration-select");
-      const medicationGroup = document.getElementById("medication-group");
-      const medicationInput = document.getElementById("medication-input");
-      const noteGroup = document.getElementById("note-group");
-      const noteInput = document.getElementById("note-input");
-      const saveButton = document.getElementById("save-btn");
-      const exportButton = document.getElementById("export-btn");
-      const importButton = document.getElementById("import-btn");
-      const importFileInput = document.getElementById("import-file-input");
-      const clearButton = document.getElementById("clear-btn");
-      const historyList = document.getElementById("history-list");
-      const lastExportInfo = document.getElementById("last-export-info");
-      const statTraining = document.getElementById("stat-training");
-      const statMinutes = document.getElementById("stat-minutes");
-      const statZorg = document.getElementById("stat-zorg");
+              /* ---------- Swipe-carrousel logica ---------- */
+              function getMonthTitle() {
+                const monthName = new Date().toLocaleDateString("nl-NL", { month: "long" });
+                return `Deze maand (${monthName})`;
+              }
 
-      const TRAINING = ["Longeren", "Rijden", "Grondwerk"];
-      const CARE = ["Dierenarts", "Hoefsmid", "Medicatie"];
+              statsCarousel.addEventListener("scroll", () => {
+                const slideIndex = Math.round(statsCarousel.scrollLeft / statsCarousel.clientWidth);
+                statsDots.forEach((dot, idx) => dot.classList.toggle("active", idx === slideIndex));
+                statsPeriodTitle.innerText = slideIndex === 0 ? "Deze week" : getMonthTitle();
+              });
 
-      let mode = "training";
-      let historyFilter = "all";
+              statsDots.forEach((dot) => {
+                dot.addEventListener("click", () => {
+                  const idx = parseInt(dot.dataset.slide, 10);
+                  statsCarousel.scrollTo({ left: idx * statsCarousel.clientWidth, behavior: "smooth" });
+                });
+              });
 
-      function getActivityIcon(name) {
-        switch (name) {
-          case "Longeren": return "🔄";
-          case "Rijden": return "🏇";
-          case "Grondwerk": return "👣";
-          case "Dierenarts": return "🩺";
-          case "Hoefsmid": return "🔨";
-          case "Medicatie": return "💊";
-          default: return "📌";
-        }
-      }
+              function getActivityIcon(name) {
+                switch (name) {
+                  case "Longeren": return "🔄";
+                  case "Rijden": return "🏇";
+                  case "Grondwerk": return "👣";
+                  case "Dierenarts": return "🩺";
+                  case "Hoefsmid": return "🔨";
+                  case "Medicatie": return "💊";
+                  default: return "📌";
+                }
+              }
 
-      // Categorie van een entry (ook voor oudere entries zonder 'category')
-      function getCategory(entry) {
-        const hasTraining = entry.activities.some((a) => TRAINING.includes(a));
-        const hasCare = entry.activities.some((a) => CARE.includes(a));
-        if (hasTraining && hasCare) return "beide";
-        return hasCare ? "zorg" : "training";
-      }
+              function getCategory(entry) {
+                const hasTraining = entry.activities.some((a) => TRAINING.includes(a));
+                const hasCare = entry.activities.some((a) => CARE.includes(a));
+                if (hasTraining && hasCare) return "beide";
+                return hasCare ? "zorg" : "training";
+              }
 
-      function getChecked(boxes) {
-        return Array.from(boxes).filter((cb) => cb.checked).map((cb) => cb.value);
-      }
+              function getChecked(boxes) {
+                return Array.from(boxes).filter((cb) => cb.checked).map((cb) => cb.value);
+              }
 
-      /* ---------- Formulier: tabs ---------- */
-      function updateZorgFields() {
-        const hasMedication = getChecked(zorgBoxes).includes("Medicatie");
-        medicationGroup.classList.toggle("hidden", mode !== "zorg" || !hasMedication);
-        noteGroup.classList.toggle("hidden", mode !== "zorg");
-      }
+              /* ---------- Formulier: tabs ---------- */
+              function updateZorgFields() {
+                const hasMedication = getChecked(zorgBoxes).includes("Medicatie");
+                medicationGroup.classList.toggle("hidden", mode !== "zorg" || !hasMedication);
+                noteGroup.classList.toggle("hidden", mode !== "zorg");
+              }
 
-      function setMode(newMode) {
-        mode = newMode;
-        card.dataset.mode = mode;
-        tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === mode));
-        trainingSection.classList.toggle("hidden", mode !== "training");
-        zorgSection.classList.toggle("hidden", mode !== "zorg");
-        durationGroup.classList.toggle("hidden", mode !== "training");
-        saveButton.innerText = mode === "training" ? "Log training" : "Log zorg";
-        updateZorgFields();
-      }
+              function setMode(newMode) {
+                mode = newMode;
+                card.dataset.mode = mode;
+                tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === mode));
+                trainingSection.classList.toggle("hidden", mode !== "training");
+                zorgSection.classList.toggle("hidden", mode !== "zorg");
+                durationGroup.classList.toggle("hidden", mode !== "training");
+                saveButton.innerText = mode === "training" ? "Log training" : "Log zorg";
+                updateZorgFields();
+              }
 
-      tabs.forEach((t) => t.addEventListener("click", () => setMode(t.dataset.tab)));
-      zorgBoxes.forEach((cb) => cb.addEventListener("change", updateZorgFields));
+              tabs.forEach((t) => t.addEventListener("click", () => setMode(t.dataset.tab)));
+              zorgBoxes.forEach((cb) => cb.addEventListener("change", updateZorgFields));
 
-      function resetToDefaults() {
-        const now = new Date();
-        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-        const isoString = now.toISOString().slice(0, 10);
+              function resetToDefaults() {
+                const now = new Date();
+                now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                const isoString = now.toISOString().slice(0, 10);
 
-        datePicker.value = isoString;
-        datePicker.max = isoString;
-        durationSelect.value = "20";
-        medicationInput.value = "";
-        noteInput.value = "";
-      }
+                datePicker.value = isoString;
+                datePicker.max = isoString;
+                durationSelect.value = "20";
+                medicationInput.value = "";
+                noteInput.value = "";
+              }
 
-      /* ---------- Opslag ---------- */
-      function getHistory() {
-        const rawData = localStorage.getItem("activityHistory");
-        return rawData ? JSON.parse(rawData) : [];
-      }
+              /* ---------- Opslag ---------- */
+              function getHistory() {
+                const rawData = localStorage.getItem("activityHistory");
+                return rawData ? JSON.parse(rawData) : [];
+              }
 
-      function formatDurationText(val) {
-        if (!val) return null;
-        if (val === ">120") return "> 2 hrs";
+              function formatDurationText(val) {
+                if (!val) return null;
+                if (val === ">120") return "> 2 hrs";
 
-        const minutes = parseInt(val, 10);
-        if (isNaN(minutes)) return val;
-        if (minutes < 60) return `${minutes} min`;
+                const minutes = parseInt(val, 10);
+                if (isNaN(minutes)) return val;
+                if (minutes < 60) return `${minutes} min`;
 
-        const hours = Math.floor(minutes / 60);
-        const mins = minutes % 60;
-        const hrText = hours === 1 ? "1 hr" : `${hours} hrs`;
+                const hours = Math.floor(minutes / 60);
+                const mins = minutes % 60;
+                const hrText = hours === 1 ? "1 hr" : `${hours} hrs`;
 
-        return mins > 0 ? `${hrText} ${mins}m` : hrText;
-      }
+                return mins > 0 ? `${hrText} ${mins}m` : hrText;
+              }
 
-      /* ---------- Statistieken (huidige week, vanaf maandag) ---------- */
-      function renderStats() {
-        const history = getHistory();
-        const weekStart = new Date();
-        weekStart.setHours(0, 0, 0, 0);
-        const dayOfWeek = (weekStart.getDay() + 6) % 7; // maandag = 0
-        weekStart.setDate(weekStart.getDate() - dayOfWeek);
+              /* ---------- Statistieken (Week & Maand) ---------- */
+              function renderStats() {
+                const history = getHistory();
+                const now = new Date();
 
-        let trainings = 0, minutes = 0, zorg = 0;
-        history.forEach((entry) => {
-          if (new Date(entry.rawTimestamp) < weekStart) return;
-          if (entry.activities.some((a) => TRAINING.includes(a))) {
-            trainings++;
-            const m = entry.duration === ">120" ? 120 : parseInt(entry.duration, 10);
-            if (!isNaN(m)) minutes += m;
-          }
-          if (entry.activities.some((a) => CARE.includes(a))) zorg++;
-        });
+                // Start van huidige week (maandag 00:00)
+                const weekStart = new Date(now);
+                weekStart.setHours(0, 0, 0, 0);
+                const dayOfWeek = (weekStart.getDay() + 6) % 7;
+                weekStart.setDate(weekStart.getDate() - dayOfWeek);
 
-        statTraining.innerText = trainings;
-        statMinutes.innerText = minutes;
-        statZorg.innerText = zorg;
-      }
+                // Start van huidige maand (1e van de maand 00:00)
+                const monthStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
 
-      /* ---------- Historiek ---------- */
-      function renderHistory() {
-        const all = getHistory();
-        historyList.innerHTML = "";
+                let wTrainings = 0, wMinutes = 0, wZorg = 0;
+                let mTrainings = 0, mMinutes = 0, mZorg = 0;
 
-        const history = all.filter((entry) => {
-          if (historyFilter === "all") return true;
-          const cat = getCategory(entry);
-          return cat === historyFilter || cat === "beide";
-        });
+                history.forEach((entry) => {
+                  const entryDate = new Date(entry.rawTimestamp);
+                  const isTraining = entry.activities.some((a) => TRAINING.includes(a));
+                  const isCare = entry.activities.some((a) => CARE.includes(a));
+                  const mins = entry.duration === ">120" ? 120 : parseInt(entry.duration, 10);
 
-        if (history.length === 0) {
-          const msg = all.length === 0 ? "No activities logged yet." : "Niets gevonden in deze categorie.";
-          historyList.innerHTML = `<li class="empty">${msg}</li>`;
-        } else {
-          history.sort((a, b) => new Date(b.rawTimestamp) - new Date(a.rawTimestamp));
+                  if (entryDate >= weekStart) {
+                    if (isTraining) {
+                      wTrainings++;
+                      if (!isNaN(mins)) wMinutes += mins;
+                    }
+                    if (isCare) wZorg++;
+                  }
 
-          history.forEach((entry) => {
-            const cat = getCategory(entry);
-            const li = document.createElement("li");
-            li.className = "history-item cat-" + cat;
+                  if (entryDate >= monthStart) {
+                    if (isTraining) {
+                      mTrainings++;
+                      if (!isNaN(mins)) mMinutes += mins;
+                    }
+                    if (isCare) mZorg++;
+                  }
+                });
 
-            const head = document.createElement("div");
-            head.className = "item-head";
+                statWeekTraining.innerText = wTrainings;
+                statWeekMinutes.innerText = wMinutes;
+                statWeekZorg.innerText = wZorg;
 
-            const badge = document.createElement("span");
-            badge.className = "badge " + cat;
-            badge.innerText = cat === "training" ? "🏇 Training" : cat === "zorg" ? "🩺 Zorg" : "Training + Zorg";
+                statMonthTraining.innerText = mTrainings;
+                statMonthMinutes.innerText = mMinutes;
+                statMonthZorg.innerText = mZorg;
+              }
 
-            const timeDiv = document.createElement("div");
-            timeDiv.className = "timestamp";
-            timeDiv.innerText = entry.timestamp;
+              /* ---------- Historiek ---------- */
+              function renderHistory() {
+                const all = getHistory();
+                historyList.innerHTML = "";
 
-            head.appendChild(badge);
-            head.appendChild(timeDiv);
+                const history = all.filter((entry) => {
+                  if (historyFilter === "all") return true;
+                  const cat = getCategory(entry);
+                  return cat === historyFilter || cat === "beide";
+                });
 
-            const tagsDiv = document.createElement("div");
-            tagsDiv.className = "activity-tags";
+                if (history.length === 0) {
+                  const msg = all.length === 0 ? "No activities logged yet." : "Niets gevonden in deze categorie.";
+                  historyList.innerHTML = `<li class="empty">${msg}</li>`;
+                } else {
+                  history.sort((a, b) => new Date(b.rawTimestamp) - new Date(a.rawTimestamp));
 
-            entry.activities.forEach((act) => {
-              const tag = document.createElement("span");
-              tag.className = "tag" + (CARE.includes(act) ? " care-tag" : "");
-              let label = `${getActivityIcon(act)} ${act}`;
-              if (act === "Medicatie" && entry.medication) label += `: ${entry.medication}`;
-              tag.innerText = label;
-              tagsDiv.appendChild(tag);
+                  history.forEach((entry) => {
+                    const cat = getCategory(entry);
+                    const li = document.createElement("li");
+                    li.className = "history-item cat-" + cat;
+
+                    const head = document.createElement("div");
+                    head.className = "item-head";
+
+                    const badge = document.createElement("span");
+                    badge.className = "badge " + cat;
+                    badge.innerText = cat === "training" ? "🏇 Training" : cat === "zorg" ? "🩺 Zorg" : "Training + Zorg";
+
+                    const timeDiv = document.createElement("div");
+                    timeDiv.className = "timestamp";
+                    timeDiv.innerText = entry.timestamp;
+
+                    head.appendChild(badge);
+                    head.appendChild(timeDiv);
+
+                    const tagsDiv = document.createElement("div");
+                    tagsDiv.className = "activity-tags";
+
+                    entry.activities.forEach((act) => {
+                      const tag = document.createElement("span");
+                      tag.className = "tag" + (CARE.includes(act) ? " care-tag" : "");
+                      let label = `${getActivityIcon(act)} ${act}`;
+                      if (act === "Medicatie" && entry.medication) label += `: ${entry.medication}`;
+                      tag.innerText = label;
+                      tagsDiv.appendChild(tag);
+                    });
+
+                    if (entry.duration) {
+                      const durationTag = document.createElement("span");
+                      durationTag.className = "tag duration-tag";
+                      durationTag.innerText = `⏱ ${formatDurationText(entry.duration)}`;
+                      tagsDiv.appendChild(durationTag);
+                    }
+
+                    li.appendChild(head);
+                    li.appendChild(tagsDiv);
+
+                    if (entry.note) {
+                      const noteDiv = document.createElement("div");
+                      noteDiv.className = "entry-note";
+                      noteDiv.innerText = entry.note;
+                      li.appendChild(noteDiv);
+                    }
+
+                    historyList.appendChild(li);
+                  });
+                }
+                renderStats();
+                renderLastExportDate();
+              }
+
+              filters.forEach((f) => {
+                f.addEventListener("click", () => {
+                  historyFilter = f.dataset.filter;
+                  filters.forEach((x) => x.classList.toggle("active", x === f));
+                  renderHistory();
+                });
+              });
+
+              /* ---------- Opslaan ---------- */
+              saveButton.addEventListener("click", () => {
+                const boxes = mode === "training" ? trainingBoxes : zorgBoxes;
+                const selectedActivities = getChecked(boxes);
+
+                if (selectedActivities.length === 0) {
+                  alert(mode === "training" ? "Kies minstens één trainingsactiviteit." : "Kies minstens één zorgactiviteit.");
+                  return;
+                }
+
+                if (!datePicker.value) {
+                  alert("Please select a valid date.");
+                  return;
+                }
+
+                const selectedDate = new Date(datePicker.value + "T12:00:00");
+                const todayLocal = new Date();
+                todayLocal.setMinutes(todayLocal.getMinutes() - todayLocal.getTimezoneOffset());
+                const todayStr = todayLocal.toISOString().slice(0, 10);
+
+                if (datePicker.value > todayStr) {
+                  alert("You cannot log an activity with a future date.");
+                  return;
+                }
+
+                const medication = medicationInput.value.trim();
+                if (mode === "zorg" && selectedActivities.includes("Medicatie") && !medication) {
+                  alert("Vul de naam (en dosering) van de medicatie in.");
+                  return;
+                }
+
+                const newEntry = {
+                  category: mode,
+                  activities: selectedActivities,
+                  duration: mode === "training" ? durationSelect.value : null,
+                  timestamp: selectedDate.toLocaleDateString(),
+                  rawTimestamp: selectedDate.toISOString()
+                };
+
+                if (mode === "zorg") {
+                  if (selectedActivities.includes("Medicatie")) newEntry.medication = medication;
+                  if (noteInput.value.trim()) newEntry.note = noteInput.value.trim();
+                }
+
+                const history = getHistory();
+                history.push(newEntry);
+                localStorage.setItem("activityHistory", JSON.stringify(history));
+
+                boxes.forEach((cb) => (cb.checked = false));
+                resetToDefaults();
+                updateZorgFields();
+                renderHistory();
+              });
+
+              /* ---------- Back-up ---------- */
+              exportButton.addEventListener("click", () => {
+                const history = getHistory();
+                if (history.length === 0) {
+                  alert("No history to export.");
+                  return;
+                }
+
+                const dataStr = JSON.stringify(history, null, 2);
+                const blob = new Blob([dataStr], { type: "application/json" });
+                const file = new File([blob], "activity_history_backup.json", { type: "application/json" });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                  navigator.share({
+                    title: "Activity History Backup",
+                    files: [file]
+                  }).catch((err) => console.log("Share cancelled:", err));
+                } else {
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement("a");
+                  a.href = url;
+                  a.download = "activity_history_backup.json";
+                  a.click();
+                  URL.revokeObjectURL(url);
+                }
+
+                localStorage.setItem("lastExportDate", new Date().toISOString());
+                renderLastExportDate();
+              });
+
+              importButton.addEventListener("click", () => importFileInput.click());
+
+              importFileInput.addEventListener("change", (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                  try {
+                    const importedData = JSON.parse(e.target.result);
+                    if (Array.isArray(importedData)) {
+                      localStorage.setItem("activityHistory", JSON.stringify(importedData));
+                      renderHistory();
+                      alert("Back-up succesvol geïmporteerd!");
+                    } else {
+                      alert("Ongeldig back-up bestand.");
+                    }
+                  } catch (err) {
+                    alert("Fout bij het lezen van het JSON-bestand.");
+                  }
+                  importFileInput.value = "";
+                };
+                reader.readAsText(file);
+              });
+
+              clearButton.addEventListener("click", () => {
+                if (confirm("Are you sure you want to clear all logged activities?")) {
+                  localStorage.removeItem("activityHistory");
+                  localStorage.removeItem("lastExportDate");
+                  renderHistory();
+                }
+              });
+
+              function renderLastExportDate() {
+                const lastExport = localStorage.getItem("lastExportDate");
+                if (lastExport) {
+                  const exportDate = new Date(lastExport);
+                  const now = new Date();
+                  const diffTime = Math.abs(now - exportDate);
+                  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                  const formattedDate = exportDate.toLocaleDateString('nl-NL');
+
+                  if (diffDays > 30) {
+                    lastExportInfo.innerHTML = `Laatste export: ${formattedDate} <br><strong style="color: var(--danger);">⚠️ Herinnering: Je laatste export is meer dan een maand geleden!</strong>`;
+                  } else {
+                    lastExportInfo.innerText = `Laatste export: ${formattedDate}`;
+                  }
+                } else {
+                  lastExportInfo.innerHTML = `Laatste export: Nog niet geëxporteerd <br><strong style="color: var(--danger);">⚠️ Vergeet niet een back-up te maken!</strong>`;
+                }
+              }
+
+              function onStart() {
+                resetToDefaults();
+                setMode("training");
+                renderHistory();
+              }
+
+              onStart();
             });
-
-            if (entry.duration) {
-              const durationTag = document.createElement("span");
-              durationTag.className = "tag duration-tag";
-              durationTag.innerText = `⏱ ${formatDurationText(entry.duration)}`;
-              tagsDiv.appendChild(durationTag);
-            }
-
-            li.appendChild(head);
-            li.appendChild(tagsDiv);
-
-            if (entry.note) {
-              const noteDiv = document.createElement("div");
-              noteDiv.className = "entry-note";
-              noteDiv.innerText = entry.note;
-              li.appendChild(noteDiv);
-            }
-
-            historyList.appendChild(li);
-          });
-        }
-        renderStats();
-        renderLastExportDate();
-      }
-
-      filters.forEach((f) => {
-        f.addEventListener("click", () => {
-          historyFilter = f.dataset.filter;
-          filters.forEach((x) => x.classList.toggle("active", x === f));
-          renderHistory();
-        });
-      });
-
-      /* ---------- Opslaan ---------- */
-      saveButton.addEventListener("click", () => {
-        const boxes = mode === "training" ? trainingBoxes : zorgBoxes;
-        const selectedActivities = getChecked(boxes);
-
-        if (selectedActivities.length === 0) {
-          alert(mode === "training" ? "Kies minstens één trainingsactiviteit." : "Kies minstens één zorgactiviteit.");
-          return;
-        }
-
-        if (!datePicker.value) {
-          alert("Please select a valid date.");
-          return;
-        }
-
-        // Alleen de dag telt; 12:00 gebruiken voorkomt tijdzone-verschuivingen
-        const selectedDate = new Date(datePicker.value + "T12:00:00");
-        const todayLocal = new Date();
-        todayLocal.setMinutes(todayLocal.getMinutes() - todayLocal.getTimezoneOffset());
-        const todayStr = todayLocal.toISOString().slice(0, 10);
-
-        if (datePicker.value > todayStr) {
-          alert("You cannot log an activity with a future date.");
-          return;
-        }
-
-        const medication = medicationInput.value.trim();
-        if (mode === "zorg" && selectedActivities.includes("Medicatie") && !medication) {
-          alert("Vul de naam (en dosering) van de medicatie in.");
-          return;
-        }
-
-        const newEntry = {
-          category: mode,
-          activities: selectedActivities,
-          duration: mode === "training" ? durationSelect.value : null,
-          timestamp: selectedDate.toLocaleDateString(),
-          rawTimestamp: selectedDate.toISOString()
-        };
-
-        if (mode === "zorg") {
-          if (selectedActivities.includes("Medicatie")) newEntry.medication = medication;
-          if (noteInput.value.trim()) newEntry.note = noteInput.value.trim();
-        }
-
-        const history = getHistory();
-        history.push(newEntry);
-        localStorage.setItem("activityHistory", JSON.stringify(history));
-
-        boxes.forEach((cb) => (cb.checked = false));
-        resetToDefaults();
-        updateZorgFields();
-        renderHistory();
-      });
-
-      /* ---------- Back-up ---------- */
-      exportButton.addEventListener("click", () => {
-        const history = getHistory();
-        if (history.length === 0) {
-          alert("No history to export.");
-          return;
-        }
-
-        const dataStr = JSON.stringify(history, null, 2);
-        const blob = new Blob([dataStr], { type: "application/json" });
-        const file = new File([blob], "activity_history_backup.json", { type: "application/json" });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({
-            title: "Activity History Backup",
-            files: [file]
-          }).catch((err) => console.log("Share cancelled:", err));
-        } else {
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "activity_history_backup.json";
-          a.click();
-          URL.revokeObjectURL(url);
-        }
-
-        localStorage.setItem("lastExportDate", new Date().toISOString());
-        renderLastExportDate();
-      });
-
-      importButton.addEventListener("click", () => importFileInput.click());
-
-      importFileInput.addEventListener("change", (event) => {
-        const file = event.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          try {
-            const importedData = JSON.parse(e.target.result);
-            if (Array.isArray(importedData)) {
-              localStorage.setItem("activityHistory", JSON.stringify(importedData));
-              renderHistory();
-              alert("Back-up succesvol geïmporteerd!");
-            } else {
-              alert("Ongeldig back-up bestand.");
-            }
-          } catch (err) {
-            alert("Fout bij het lezen van het JSON-bestand.");
-          }
-          importFileInput.value = "";
-        };
-        reader.readAsText(file);
-      });
-
-      clearButton.addEventListener("click", () => {
-        if (confirm("Are you sure you want to clear all logged activities?")) {
-          localStorage.removeItem("activityHistory");
-          localStorage.removeItem("lastExportDate");
-          renderHistory();
-        }
-      });
-
-      function renderLastExportDate() {
-        const lastExport = localStorage.getItem("lastExportDate");
-        if (lastExport) {
-          const exportDate = new Date(lastExport);
-          const now = new Date();
-          const diffTime = Math.abs(now - exportDate);
-          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-          const formattedDate = exportDate.toLocaleDateString('nl-NL');
-
-          if (diffDays > 30) {
-            lastExportInfo.innerHTML = `Laatste export: ${formattedDate} <br><strong style="color: var(--danger);">⚠️ Herinnering: Je laatste export is meer dan een maand geleden!</strong>`;
-          } else {
-            lastExportInfo.innerText = `Laatste export: ${formattedDate}`;
-          }
-        } else {
-          lastExportInfo.innerHTML = `Laatste export: Nog niet geëxporteerd <br><strong style="color: var(--danger);">⚠️ Vergeet niet een back-up te maken!</strong>`;
-        }
-      }
-
-      function onStart() {
-        resetToDefaults();
-        setMode("training");
-        renderHistory();
-      }
-
-      onStart();
-    });
-  </script>
+    </script>
 </body>
 </html>

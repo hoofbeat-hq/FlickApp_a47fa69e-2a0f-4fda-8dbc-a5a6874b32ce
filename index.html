@@ -71,6 +71,10 @@
             flex-shrink: 0;
         }
 
+        .header-text {
+            flex: 1;
+        }
+
         .app-title {
             margin: 0;
             font-size: 1.7rem;
@@ -89,6 +93,22 @@
             margin-top: 4px;
             font-weight: 500;
         }
+
+        .lang-btn {
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--training);
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+            .lang-btn:active {
+                background: var(--surface-2);
+            }
 
         /* Statistieken (Swipeable Week / Maand) */
         .stats-header {
@@ -559,10 +579,11 @@
 
     <div class="app-header">
         <img class="app-icon" src="apple-touch-icon.png" alt="" onerror="this.style.display='none'">
-        <div>
+        <div class="header-text">
             <h1 class="app-title">Flick<span>App</span></h1>
-            <div id="app-version">Versie 1.4</div>
+            <div id="app-version">Versie 1.5</div>
         </div>
+        <button id="lang-btn" class="lang-btn" title="Wissel taal / Switch language">EN</button>
     </div>
 
     <div class="stats-header">
@@ -576,24 +597,24 @@
     <div class="stats-carousel" id="stats-carousel">
         <!-- Pagina 1: Deze week -->
         <div class="stats-page">
-            <div class="stat s-training"><div class="stat-num" id="stat-week-training">0</div><div class="stat-label">Trainingen</div></div>
-            <div class="stat s-minutes"><div class="stat-num" id="stat-week-minutes">0</div><div class="stat-label">Minuten</div></div>
-            <div class="stat s-zorg"><div class="stat-num" id="stat-week-zorg">0</div><div class="stat-label">Zorg</div></div>
+            <div class="stat s-training"><div class="stat-num" id="stat-week-training">0</div><div class="stat-label" id="lbl-week-training">Trainingen</div></div>
+            <div class="stat s-minutes"><div class="stat-num" id="stat-week-minutes">0</div><div class="stat-label" id="lbl-week-minutes">Minuten</div></div>
+            <div class="stat s-zorg"><div class="stat-num" id="stat-week-zorg">0</div><div class="stat-label" id="lbl-week-zorg">Zorg</div></div>
         </div>
 
         <!-- Pagina 2: Deze maand -->
         <div class="stats-page">
-            <div class="stat s-training"><div class="stat-num" id="stat-month-training">0</div><div class="stat-label">Trainingen</div></div>
-            <div class="stat s-minutes"><div class="stat-num" id="stat-month-minutes">0</div><div class="stat-label">Minuten</div></div>
-            <div class="stat s-zorg"><div class="stat-num" id="stat-month-zorg">0</div><div class="stat-label">Zorg</div></div>
+            <div class="stat s-training"><div class="stat-num" id="stat-month-training">0</div><div class="stat-label" id="lbl-month-training">Trainingen</div></div>
+            <div class="stat s-minutes"><div class="stat-num" id="stat-month-minutes">0</div><div class="stat-label" id="lbl-month-minutes">Minuten</div></div>
+            <div class="stat s-zorg"><div class="stat-num" id="stat-month-zorg">0</div><div class="stat-label" id="lbl-month-zorg">Zorg</div></div>
         </div>
     </div>
 
     <div class="card" id="card" data-mode="training">
 
         <div class="tabs">
-            <button class="tab active" data-tab="training">🏇 Training</button>
-            <button class="tab" data-tab="zorg">🩺 Zorg</button>
+            <button class="tab active" data-tab="training" id="tab-training">🏇 Training</button>
+            <button class="tab" data-tab="zorg" id="tab-zorg">🩺 Zorg</button>
         </div>
 
         <!-- TRAINING -->
@@ -601,15 +622,15 @@
             <div class="checklist">
                 <label class="checkbox-label">
                     <input type="checkbox" name="training" value="Longeren">
-                    <span class="activity-icon">🔄</span> Longeren
+                    <span class="activity-icon">🔄</span> <span data-act-label="Longeren">Longeren</span>
                 </label>
                 <label class="checkbox-label">
                     <input type="checkbox" name="training" value="Rijden">
-                    <span class="activity-icon">🏇</span> Rijden
+                    <span class="activity-icon">🏇</span> <span data-act-label="Rijden">Rijden</span>
                 </label>
                 <label class="checkbox-label">
                     <input type="checkbox" name="training" value="Grondwerk">
-                    <span class="activity-icon">👣</span> Grondwerk
+                    <span class="activity-icon">👣</span> <span data-act-label="Grondwerk">Grondwerk</span>
                 </label>
             </div>
         </div>
@@ -619,27 +640,27 @@
             <div class="checklist">
                 <label class="checkbox-label">
                     <input type="checkbox" name="zorg" value="Dierenarts">
-                    <span class="activity-icon">🩺</span> Dierenarts
+                    <span class="activity-icon">🩺</span> <span data-act-label="Dierenarts">Dierenarts</span>
                 </label>
                 <label class="checkbox-label">
                     <input type="checkbox" name="zorg" value="Hoefsmid">
-                    <span class="activity-icon">🔨</span> Hoefsmid
+                    <span class="activity-icon">🔨</span> <span data-act-label="Hoefsmid">Hoefsmid</span>
                 </label>
                 <label class="checkbox-label">
                     <input type="checkbox" name="zorg" value="Medicatie">
-                    <span class="activity-icon">💊</span> Medicatie
+                    <span class="activity-icon">💊</span> <span data-act-label="Medicatie">Medicatie</span>
                 </label>
             </div>
         </div>
 
         <div class="field">
-            <label for="date-picker">Date</label>
+            <label for="date-picker" id="lbl-date">Datum</label>
             <input type="date" id="date-picker" />
         </div>
 
         <!-- Alleen bij training -->
         <div class="field" id="duration-group">
-            <label for="duration-select">Duration</label>
+            <label for="duration-select" id="lbl-duration">Duur</label>
             <select id="duration-select">
                 <option value="5">5 min</option>
                 <option value="10">10 min</option>
@@ -652,33 +673,33 @@
                 <option value="45">45 min</option>
                 <option value="50">50 min</option>
                 <option value="55">55 min</option>
-                <option value="60">60 min (1 hr)</option>
-                <option value="75">75 min (1 hr 15m)</option>
-                <option value="90">90 min (1 hr 30m)</option>
-                <option value="120">120 min (2 hrs)</option>
-                <option value=">120">> 2 hrs</option>
+                <option value="60">60 min (1 uur)</option>
+                <option value="75">75 min (1 uur 15m)</option>
+                <option value="90">90 min (1 uur 30m)</option>
+                <option value="120">120 min (2 uur)</option>
+                <option value=">120">> 2 uur</option>
             </select>
         </div>
 
         <!-- Alleen bij zorg -->
         <div class="field hidden" id="medication-group">
-            <label for="medication-input">Medicatie (naam & dosering)</label>
+            <label for="medication-input" id="lbl-medication">Medicatie (naam & dosering)</label>
             <input type="text" id="medication-input" placeholder="bv. Bute 2 g, 2x per dag" autocomplete="off" />
         </div>
         <div class="field hidden" id="note-group">
-            <label for="note-input">Notitie (optioneel)</label>
+            <label for="note-input" id="lbl-note">Notitie (optioneel)</label>
             <textarea id="note-input" placeholder="bv. vaccinatie, nieuwe ijzers, controle over 6 weken..."></textarea>
         </div>
 
-        <button id="save-btn" class="btn-save">Log training</button>
+        <button id="save-btn" class="btn-save">Training opslaan</button>
 
         <details class="more">
-            <summary>Back-up & beheer</summary>
+            <summary id="lbl-more">Back-up & beheer</summary>
             <div class="button-group">
-                <button id="export-btn" class="btn-export">Export History</button>
-                <button id="import-btn" class="btn-import">Import Backup</button>
+                <button id="export-btn" class="btn-export">Geschiedenis exporteren</button>
+                <button id="import-btn" class="btn-import">Back-up importeren</button>
                 <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;" />
-                <button id="clear-btn" class="btn-clear">Clear History</button>
+                <button id="clear-btn" class="btn-clear">Geschiedenis wissen</button>
             </div>
         </details>
         <div id="last-export-info"></div>
@@ -686,424 +707,630 @@
 
     <div class="history-container">
         <div class="filters">
-            <button class="filter active" data-filter="all">Alles</button>
-            <button class="filter" data-filter="training">🏇 Training</button>
-            <button class="filter" data-filter="zorg">🩺 Zorg</button>
+            <button class="filter active" data-filter="all" id="filter-all">Alles</button>
+            <button class="filter" data-filter="training" id="filter-training">🏇 Training</button>
+            <button class="filter" data-filter="zorg" id="filter-zorg">🩺 Zorg</button>
         </div>
         <ul id="history-list" class="history-list"></ul>
     </div>
 
     <script>
-            document.addEventListener("DOMContentLoaded", () => {
-              const card = document.getElementById("card");
-              const tabs = document.querySelectorAll(".tab");
-              const filters = document.querySelectorAll(".filter");
-              const trainingSection = document.getElementById("training-section");
-              const zorgSection = document.getElementById("zorg-section");
-              const trainingBoxes = document.querySelectorAll('input[name="training"]');
-              const zorgBoxes = document.querySelectorAll('input[name="zorg"]');
-              const datePicker = document.getElementById("date-picker");
-              const durationGroup = document.getElementById("duration-group");
-              const durationSelect = document.getElementById("duration-select");
-              const medicationGroup = document.getElementById("medication-group");
-              const medicationInput = document.getElementById("medication-input");
-              const noteGroup = document.getElementById("note-group");
-              const noteInput = document.getElementById("note-input");
-              const saveButton = document.getElementById("save-btn");
-              const exportButton = document.getElementById("export-btn");
-              const importButton = document.getElementById("import-btn");
-              const importFileInput = document.getElementById("import-file-input");
-              const clearButton = document.getElementById("clear-btn");
-              const historyList = document.getElementById("history-list");
-              const lastExportInfo = document.getElementById("last-export-info");
+                    document.addEventListener("DOMContentLoaded", () => {
+                      const card = document.getElementById("card");
+                      const tabs = document.querySelectorAll(".tab");
+                      const filters = document.querySelectorAll(".filter");
+                      const trainingSection = document.getElementById("training-section");
+                      const zorgSection = document.getElementById("zorg-section");
+                      const trainingBoxes = document.querySelectorAll('input[name="training"]');
+                      const zorgBoxes = document.querySelectorAll('input[name="zorg"]');
+                      const datePicker = document.getElementById("date-picker");
+                      const durationGroup = document.getElementById("duration-group");
+                      const durationSelect = document.getElementById("duration-select");
+                      const medicationGroup = document.getElementById("medication-group");
+                      const medicationInput = document.getElementById("medication-input");
+                      const noteGroup = document.getElementById("note-group");
+                      const noteInput = document.getElementById("note-input");
+                      const saveButton = document.getElementById("save-btn");
+                      const exportButton = document.getElementById("export-btn");
+                      const importButton = document.getElementById("import-btn");
+                      const importFileInput = document.getElementById("import-file-input");
+                      const clearButton = document.getElementById("clear-btn");
+                      const historyList = document.getElementById("history-list");
+                      const lastExportInfo = document.getElementById("last-export-info");
+                      const langButton = document.getElementById("lang-btn");
 
-              // Statistieken elementen
-              const statsCarousel = document.getElementById("stats-carousel");
-              const statsPeriodTitle = document.getElementById("stats-period-title");
-              const statsDots = document.querySelectorAll(".dot");
-              const statWeekTraining = document.getElementById("stat-week-training");
-              const statWeekMinutes = document.getElementById("stat-week-minutes");
-              const statWeekZorg = document.getElementById("stat-week-zorg");
-              const statMonthTraining = document.getElementById("stat-month-training");
-              const statMonthMinutes = document.getElementById("stat-month-minutes");
-              const statMonthZorg = document.getElementById("stat-month-zorg");
+                      // Statistieken elementen
+                      const statsCarousel = document.getElementById("stats-carousel");
+                      const statsPeriodTitle = document.getElementById("stats-period-title");
+                      const statsDots = document.querySelectorAll(".dot");
+                      const statWeekTraining = document.getElementById("stat-week-training");
+                      const statWeekMinutes = document.getElementById("stat-week-minutes");
+                      const statWeekZorg = document.getElementById("stat-week-zorg");
+                      const statMonthTraining = document.getElementById("stat-month-training");
+                      const statMonthMinutes = document.getElementById("stat-month-minutes");
+                      const statMonthZorg = document.getElementById("stat-month-zorg");
 
-              const TRAINING = ["Longeren", "Rijden", "Grondwerk"];
-              const CARE = ["Dierenarts", "Hoefsmid", "Medicatie"];
+                      const TRAINING = ["Longeren", "Rijden", "Grondwerk"];
+                      const CARE = ["Dierenarts", "Hoefsmid", "Medicatie"];
 
-              let mode = "training";
-              let historyFilter = "all";
+                      let mode = "training";
+                      let historyFilter = "all";
+                      let lang = localStorage.getItem("flickapp_lang") || "nl";
 
-              /* ---------- Swipe-carrousel logica ---------- */
-              function getMonthTitle() {
-                const monthName = new Date().toLocaleDateString("nl-NL", { month: "long" });
-                return `Deze maand (${monthName})`;
-              }
+                      const I18N = {
+                        nl: {
+                          locale: "nl-NL",
+                          version: "Versie 1.5",
+                          switchBtn: "EN",
+                          switchTitle: "Switch to English",
+                          thisWeek: "Deze week",
+                          thisMonth: (m) => `Deze maand (${m})`,
+                          statTrainings: "Trainingen",
+                          statMinutes: "Minuten",
+                          statCare: "Zorg",
+                          tabTraining: "🏇 Training",
+                          tabCare: "🩺 Zorg",
+                          date: "Datum",
+                          duration: "Duur",
+                          medicationLabel: "Medicatie (naam & dosering)",
+                          medicationPlaceholder: "bv. Bute 2 g, 2x per dag",
+                          noteLabel: "Notitie (optioneel)",
+                          notePlaceholder: "bv. vaccinatie, nieuwe ijzers, controle over 6 weken...",
+                          saveTraining: "Training opslaan",
+                          saveCare: "Zorg opslaan",
+                          more: "Back-up & beheer",
+                          exportBtn: "Geschiedenis exporteren",
+                          importBtn: "Back-up importeren",
+                          clearBtn: "Geschiedenis wissen",
+                          filterAll: "Alles",
+                          filterTraining: "🏇 Training",
+                          filterCare: "🩺 Zorg",
+                          badgeTraining: "🏇 Training",
+                          badgeCare: "🩺 Zorg",
+                          badgeBoth: "Training + Zorg",
+                          emptyAll: "Nog geen activiteiten opgeslagen.",
+                          emptyFilter: "Niets gevonden in deze categorie.",
+                          alertSelectTraining: "Kies minstens één trainingsactiviteit.",
+                          alertSelectCare: "Kies minstens één zorgactiviteit.",
+                          alertInvalidDate: "Kies een geldige datum.",
+                          alertFutureDate: "Je kunt geen activiteit in de toekomst opslaan.",
+                          alertMedicationRequired: "Vul de naam (en dosering) van de medicatie in.",
+                          alertNoExport: "Geen geschiedenis om te exporteren.",
+                          shareTitle: "Activiteiten Geschiedenis Back-up",
+                          alertImportSuccess: "Back-up succesvol geïmporteerd!",
+                          alertImportInvalid: "Ongeldig back-up bestand.",
+                          alertImportError: "Fout bij het lezen van het JSON-bestand.",
+                          confirmClear: "Weet je zeker dat je alle opgeslagen activiteiten wilt wissen?",
+                          lastExport: (d) => `Laatste export: ${d}`,
+                          lastExportOld: (d) => `Laatste export: ${d} <br><strong style="color: var(--danger);">⚠️ Herinnering: Je laatste export is meer dan een maand geleden!</strong>`,
+                          lastExportNever: `Laatste export: Nog niet geëxporteerd <br><strong style="color: var(--danger);">⚠️ Vergeet niet een back-up te maken!</strong>`,
+                          hrSingular: "uur",
+                          hrPlural: "uur",
+                          moreThan2Hrs: "> 2 uur",
+                          activities: {
+                            Longeren: "Longeren",
+                            Rijden: "Rijden",
+                            Grondwerk: "Grondwerk",
+                            Dierenarts: "Dierenarts",
+                            Hoefsmid: "Hoefsmid",
+                            Medicatie: "Medicatie"
+                          },
+                          durationOptions: {
+                            "60": "60 min (1 uur)",
+                            "75": "75 min (1 uur 15m)",
+                            "90": "90 min (1 uur 30m)",
+                            "120": "120 min (2 uur)",
+                            ">120": "> 2 uur"
+                          }
+                        },
+                        en: {
+                          locale: "en-GB",
+                          version: "Version 1.5",
+                          switchBtn: "NL",
+                          switchTitle: "Wissel naar Nederlands",
+                          thisWeek: "This week",
+                          thisMonth: (m) => `This month (${m})`,
+                          statTrainings: "Trainings",
+                          statMinutes: "Minutes",
+                          statCare: "Care",
+                          tabTraining: "🏇 Training",
+                          tabCare: "🩺 Care",
+                          date: "Date",
+                          duration: "Duration",
+                          medicationLabel: "Medication (name & dosage)",
+                          medicationPlaceholder: "e.g. Bute 2 g, 2x daily",
+                          noteLabel: "Note (optional)",
+                          notePlaceholder: "e.g. vaccination, new shoes, check-up in 6 weeks...",
+                          saveTraining: "Log training",
+                          saveCare: "Log care",
+                          more: "Backup & management",
+                          exportBtn: "Export History",
+                          importBtn: "Import Backup",
+                          clearBtn: "Clear History",
+                          filterAll: "All",
+                          filterTraining: "🏇 Training",
+                          filterCare: "🩺 Care",
+                          badgeTraining: "🏇 Training",
+                          badgeCare: "🩺 Care",
+                          badgeBoth: "Training + Care",
+                          emptyAll: "No activities logged yet.",
+                          emptyFilter: "Nothing found in this category.",
+                          alertSelectTraining: "Please select at least one training activity.",
+                          alertSelectCare: "Please select at least one care activity.",
+                          alertInvalidDate: "Please select a valid date.",
+                          alertFutureDate: "You cannot log an activity with a future date.",
+                          alertMedicationRequired: "Please enter the name (and dosage) of the medication.",
+                          alertNoExport: "No history to export.",
+                          shareTitle: "Activity History Backup",
+                          alertImportSuccess: "Backup imported successfully!",
+                          alertImportInvalid: "Invalid backup file.",
+                          alertImportError: "Error reading the JSON file.",
+                          confirmClear: "Are you sure you want to clear all logged activities?",
+                          lastExport: (d) => `Last export: ${d}`,
+                          lastExportOld: (d) => `Last export: ${d} <br><strong style="color: var(--danger);">⚠️ Reminder: Your last export was over a month ago!</strong>`,
+                          lastExportNever: `Last export: Not exported yet <br><strong style="color: var(--danger);">⚠️ Don't forget to make a backup!</strong>`,
+                          hrSingular: "hr",
+                          hrPlural: "hrs",
+                          moreThan2Hrs: "> 2 hrs",
+                          activities: {
+                            Longeren: "Lunging",
+                            Rijden: "Riding",
+                            Grondwerk: "Groundwork",
+                            Dierenarts: "Vet",
+                            Hoefsmid: "Farrier",
+                            Medicatie: "Medication"
+                          },
+                          durationOptions: {
+                            "60": "60 min (1 hr)",
+                            "75": "75 min (1 hr 15m)",
+                            "90": "90 min (1 hr 30m)",
+                            "120": "120 min (2 hrs)",
+                            ">120": "> 2 hrs"
+                          }
+                        }
+                      };
 
-              statsCarousel.addEventListener("scroll", () => {
-                const slideIndex = Math.round(statsCarousel.scrollLeft / statsCarousel.clientWidth);
-                statsDots.forEach((dot, idx) => dot.classList.toggle("active", idx === slideIndex));
-                statsPeriodTitle.innerText = slideIndex === 0 ? "Deze week" : getMonthTitle();
-              });
+                      function t() {
+                        return I18N[lang];
+                      }
 
-              statsDots.forEach((dot) => {
-                dot.addEventListener("click", () => {
-                  const idx = parseInt(dot.dataset.slide, 10);
-                  statsCarousel.scrollTo({ left: idx * statsCarousel.clientWidth, behavior: "smooth" });
-                });
-              });
+                      function translateActivity(key) {
+                        return t().activities[key] || key;
+                      }
 
-              function getActivityIcon(name) {
-                switch (name) {
-                  case "Longeren": return "🔄";
-                  case "Rijden": return "🏇";
-                  case "Grondwerk": return "👣";
-                  case "Dierenarts": return "🩺";
-                  case "Hoefsmid": return "🔨";
-                  case "Medicatie": return "💊";
-                  default: return "📌";
-                }
-              }
+                      function applyLanguage() {
+                        const dict = t();
+                        document.documentElement.lang = lang;
 
-              function getCategory(entry) {
-                const hasTraining = entry.activities.some((a) => TRAINING.includes(a));
-                const hasCare = entry.activities.some((a) => CARE.includes(a));
-                if (hasTraining && hasCare) return "beide";
-                return hasCare ? "zorg" : "training";
-              }
+                        document.getElementById("app-version").innerText = dict.version;
+                        langButton.innerText = dict.switchBtn;
+                        langButton.title = dict.switchTitle;
 
-              function getChecked(boxes) {
-                return Array.from(boxes).filter((cb) => cb.checked).map((cb) => cb.value);
-              }
+                        document.getElementById("lbl-week-training").innerText = dict.statTrainings;
+                        document.getElementById("lbl-week-minutes").innerText = dict.statMinutes;
+                        document.getElementById("lbl-week-zorg").innerText = dict.statCare;
+                        document.getElementById("lbl-month-training").innerText = dict.statTrainings;
+                        document.getElementById("lbl-month-minutes").innerText = dict.statMinutes;
+                        document.getElementById("lbl-month-zorg").innerText = dict.statCare;
 
-              /* ---------- Formulier: tabs ---------- */
-              function updateZorgFields() {
-                const hasMedication = getChecked(zorgBoxes).includes("Medicatie");
-                medicationGroup.classList.toggle("hidden", mode !== "zorg" || !hasMedication);
-                noteGroup.classList.toggle("hidden", mode !== "zorg");
-              }
+                        document.getElementById("tab-training").innerText = dict.tabTraining;
+                        document.getElementById("tab-zorg").innerText = dict.tabCare;
 
-              function setMode(newMode) {
-                mode = newMode;
-                card.dataset.mode = mode;
-                tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === mode));
-                trainingSection.classList.toggle("hidden", mode !== "training");
-                zorgSection.classList.toggle("hidden", mode !== "zorg");
-                durationGroup.classList.toggle("hidden", mode !== "training");
-                saveButton.innerText = mode === "training" ? "Log training" : "Log zorg";
-                updateZorgFields();
-              }
+                        document.querySelectorAll("[data-act-label]").forEach((el) => {
+                          el.innerText = translateActivity(el.dataset.actLabel);
+                        });
 
-              tabs.forEach((t) => t.addEventListener("click", () => setMode(t.dataset.tab)));
-              zorgBoxes.forEach((cb) => cb.addEventListener("change", updateZorgFields));
+                        document.getElementById("lbl-date").innerText = dict.date;
+                        document.getElementById("lbl-duration").innerText = dict.duration;
+                        document.getElementById("lbl-medication").innerText = dict.medicationLabel;
+                        medicationInput.placeholder = dict.medicationPlaceholder;
+                        document.getElementById("lbl-note").innerText = dict.noteLabel;
+                        noteInput.placeholder = dict.notePlaceholder;
 
-              function resetToDefaults() {
-                const now = new Date();
-                now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-                const isoString = now.toISOString().slice(0, 10);
+                        saveButton.innerText = mode === "training" ? dict.saveTraining : dict.saveCare;
 
-                datePicker.value = isoString;
-                datePicker.max = isoString;
-                durationSelect.value = "20";
-                medicationInput.value = "";
-                noteInput.value = "";
-              }
+                        document.getElementById("lbl-more").innerText = dict.more;
+                        exportButton.innerText = dict.exportBtn;
+                        importButton.innerText = dict.importBtn;
+                        clearButton.innerText = dict.clearBtn;
 
-              /* ---------- Opslag ---------- */
-              function getHistory() {
-                const rawData = localStorage.getItem("activityHistory");
-                return rawData ? JSON.parse(rawData) : [];
-              }
+                        document.getElementById("filter-all").innerText = dict.filterAll;
+                        document.getElementById("filter-training").innerText = dict.filterTraining;
+                        document.getElementById("filter-zorg").innerText = dict.filterCare;
 
-              function formatDurationText(val) {
-                if (!val) return null;
-                if (val === ">120") return "> 2 hrs";
+                        Array.from(durationSelect.options).forEach((opt) => {
+                          if (dict.durationOptions[opt.value]) {
+                            opt.text = dict.durationOptions[opt.value];
+                          }
+                        });
 
-                const minutes = parseInt(val, 10);
-                if (isNaN(minutes)) return val;
-                if (minutes < 60) return `${minutes} min`;
+                        updateStatsTitle();
+                        renderHistory();
+                      }
 
-                const hours = Math.floor(minutes / 60);
-                const mins = minutes % 60;
-                const hrText = hours === 1 ? "1 hr" : `${hours} hrs`;
+                      langButton.addEventListener("click", () => {
+                        lang = lang === "nl" ? "en" : "nl";
+                        localStorage.setItem("flickapp_lang", lang);
+                        applyLanguage();
+                      });
 
-                return mins > 0 ? `${hrText} ${mins}m` : hrText;
-              }
+                      /* ---------- Swipe-carrousel logica ---------- */
+                      function getMonthTitle() {
+                        const monthName = new Date().toLocaleDateString(t().locale, { month: "long" });
+                        return t().thisMonth(monthName);
+                      }
 
-              /* ---------- Statistieken (Week & Maand) ---------- */
-              function renderStats() {
-                const history = getHistory();
-                const now = new Date();
+                      function updateStatsTitle() {
+                        const width = statsCarousel.clientWidth || 350;
+                        const slideIndex = Math.round(statsCarousel.scrollLeft / width);
+                        statsDots.forEach((dot, idx) => dot.classList.toggle("active", idx === slideIndex));
+                        statsPeriodTitle.innerText = slideIndex === 0 ? t().thisWeek : getMonthTitle();
+                      }
 
-                // Start van huidige week (maandag 00:00)
-                const weekStart = new Date(now);
-                weekStart.setHours(0, 0, 0, 0);
-                const dayOfWeek = (weekStart.getDay() + 6) % 7;
-                weekStart.setDate(weekStart.getDate() - dayOfWeek);
+                      statsCarousel.addEventListener("scroll", updateStatsTitle);
 
-                // Start van huidige maand (1e van de maand 00:00)
-                const monthStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+                      statsDots.forEach((dot) => {
+                        dot.addEventListener("click", () => {
+                          const idx = parseInt(dot.dataset.slide, 10);
+                          statsCarousel.scrollTo({ left: idx * statsCarousel.clientWidth, behavior: "smooth" });
+                        });
+                      });
 
-                let wTrainings = 0, wMinutes = 0, wZorg = 0;
-                let mTrainings = 0, mMinutes = 0, mZorg = 0;
+                      function getActivityIcon(name) {
+                        switch (name) {
+                          case "Longeren": return "🔄";
+                          case "Rijden": return "🏇";
+                          case "Grondwerk": return "👣";
+                          case "Dierenarts": return "🩺";
+                          case "Hoefsmid": return "🔨";
+                          case "Medicatie": return "💊";
+                          default: return "📌";
+                        }
+                      }
 
-                history.forEach((entry) => {
-                  const entryDate = new Date(entry.rawTimestamp);
-                  const isTraining = entry.activities.some((a) => TRAINING.includes(a));
-                  const isCare = entry.activities.some((a) => CARE.includes(a));
-                  const mins = entry.duration === ">120" ? 120 : parseInt(entry.duration, 10);
+                      function getCategory(entry) {
+                        const hasTraining = entry.activities.some((a) => TRAINING.includes(a));
+                        const hasCare = entry.activities.some((a) => CARE.includes(a));
+                        if (hasTraining && hasCare) return "beide";
+                        return hasCare ? "zorg" : "training";
+                      }
 
-                  if (entryDate >= weekStart) {
-                    if (isTraining) {
-                      wTrainings++;
-                      if (!isNaN(mins)) wMinutes += mins;
-                    }
-                    if (isCare) wZorg++;
-                  }
+                      function getChecked(boxes) {
+                        return Array.from(boxes).filter((cb) => cb.checked).map((cb) => cb.value);
+                      }
 
-                  if (entryDate >= monthStart) {
-                    if (isTraining) {
-                      mTrainings++;
-                      if (!isNaN(mins)) mMinutes += mins;
-                    }
-                    if (isCare) mZorg++;
-                  }
-                });
+                      /* ---------- Formulier: tabs ---------- */
+                      function updateZorgFields() {
+                        const hasMedication = getChecked(zorgBoxes).includes("Medicatie");
+                        medicationGroup.classList.toggle("hidden", mode !== "zorg" || !hasMedication);
+                        noteGroup.classList.toggle("hidden", mode !== "zorg");
+                      }
 
-                statWeekTraining.innerText = wTrainings;
-                statWeekMinutes.innerText = wMinutes;
-                statWeekZorg.innerText = wZorg;
+                      function setMode(newMode) {
+                        mode = newMode;
+                        card.dataset.mode = mode;
+                        tabs.forEach((tEl) => tEl.classList.toggle("active", tEl.dataset.tab === mode));
+                        trainingSection.classList.toggle("hidden", mode !== "training");
+                        zorgSection.classList.toggle("hidden", mode !== "zorg");
+                        durationGroup.classList.toggle("hidden", mode !== "training");
+                        saveButton.innerText = mode === "training" ? t().saveTraining : t().saveCare;
+                        updateZorgFields();
+                      }
 
-                statMonthTraining.innerText = mTrainings;
-                statMonthMinutes.innerText = mMinutes;
-                statMonthZorg.innerText = mZorg;
-              }
+                      tabs.forEach((tEl) => tEl.addEventListener("click", () => setMode(tEl.dataset.tab)));
+                      zorgBoxes.forEach((cb) => cb.addEventListener("change", updateZorgFields));
 
-              /* ---------- Historiek ---------- */
-              function renderHistory() {
-                const all = getHistory();
-                historyList.innerHTML = "";
+                      function resetToDefaults() {
+                        const now = new Date();
+                        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                        const isoString = now.toISOString().slice(0, 10);
 
-                const history = all.filter((entry) => {
-                  if (historyFilter === "all") return true;
-                  const cat = getCategory(entry);
-                  return cat === historyFilter || cat === "beide";
-                });
+                        datePicker.value = isoString;
+                        datePicker.max = isoString;
+                        durationSelect.value = "20";
+                        medicationInput.value = "";
+                        noteInput.value = "";
+                      }
 
-                if (history.length === 0) {
-                  const msg = all.length === 0 ? "No activities logged yet." : "Niets gevonden in deze categorie.";
-                  historyList.innerHTML = `<li class="empty">${msg}</li>`;
-                } else {
-                  history.sort((a, b) => new Date(b.rawTimestamp) - new Date(a.rawTimestamp));
+                      /* ---------- Opslag ---------- */
+                      function getHistory() {
+                        const rawData = localStorage.getItem("activityHistory");
+                        return rawData ? JSON.parse(rawData) : [];
+                      }
 
-                  history.forEach((entry) => {
-                    const cat = getCategory(entry);
-                    const li = document.createElement("li");
-                    li.className = "history-item cat-" + cat;
+                      function formatDurationText(val) {
+                        if (!val) return null;
+                        if (val === ">120") return t().moreThan2Hrs;
 
-                    const head = document.createElement("div");
-                    head.className = "item-head";
+                        const minutes = parseInt(val, 10);
+                        if (isNaN(minutes)) return val;
+                        if (minutes < 60) return `${minutes} min`;
 
-                    const badge = document.createElement("span");
-                    badge.className = "badge " + cat;
-                    badge.innerText = cat === "training" ? "🏇 Training" : cat === "zorg" ? "🩺 Zorg" : "Training + Zorg";
+                        const hours = Math.floor(minutes / 60);
+                        const mins = minutes % 60;
+                        const hrText = hours === 1 ? `1 ${t().hrSingular}` : `${hours} ${t().hrPlural}`;
 
-                    const timeDiv = document.createElement("div");
-                    timeDiv.className = "timestamp";
-                    timeDiv.innerText = entry.timestamp;
+                        return mins > 0 ? `${hrText} ${mins}m` : hrText;
+                      }
 
-                    head.appendChild(badge);
-                    head.appendChild(timeDiv);
+                      /* ---------- Statistieken (Week & Maand) ---------- */
+                      function renderStats() {
+                        const history = getHistory();
+                        const now = new Date();
 
-                    const tagsDiv = document.createElement("div");
-                    tagsDiv.className = "activity-tags";
+                        const weekStart = new Date(now);
+                        weekStart.setHours(0, 0, 0, 0);
+                        const dayOfWeek = (weekStart.getDay() + 6) % 7;
+                        weekStart.setDate(weekStart.getDate() - dayOfWeek);
 
-                    entry.activities.forEach((act) => {
-                      const tag = document.createElement("span");
-                      tag.className = "tag" + (CARE.includes(act) ? " care-tag" : "");
-                      let label = `${getActivityIcon(act)} ${act}`;
-                      if (act === "Medicatie" && entry.medication) label += `: ${entry.medication}`;
-                      tag.innerText = label;
-                      tagsDiv.appendChild(tag);
+                        const monthStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+
+                        let wTrainings = 0, wMinutes = 0, wZorg = 0;
+                        let mTrainings = 0, mMinutes = 0, mZorg = 0;
+
+                        history.forEach((entry) => {
+                          const entryDate = new Date(entry.rawTimestamp);
+                          const isTraining = entry.activities.some((a) => TRAINING.includes(a));
+                          const isCare = entry.activities.some((a) => CARE.includes(a));
+                          const mins = entry.duration === ">120" ? 120 : parseInt(entry.duration, 10);
+
+                          if (entryDate >= weekStart) {
+                            if (isTraining) {
+                              wTrainings++;
+                              if (!isNaN(mins)) wMinutes += mins;
+                            }
+                            if (isCare) wZorg++;
+                          }
+
+                          if (entryDate >= monthStart) {
+                            if (isTraining) {
+                              mTrainings++;
+                              if (!isNaN(mins)) mMinutes += mins;
+                            }
+                            if (isCare) mZorg++;
+                          }
+                        });
+
+                        statWeekTraining.innerText = wTrainings;
+                        statWeekMinutes.innerText = wMinutes;
+                        statWeekZorg.innerText = wZorg;
+
+                        statMonthTraining.innerText = mTrainings;
+                        statMonthMinutes.innerText = mMinutes;
+                        statMonthZorg.innerText = mZorg;
+                      }
+
+                      /* ---------- Historiek ---------- */
+                      function renderHistory() {
+                        const dict = t();
+                        const all = getHistory();
+                        historyList.innerHTML = "";
+
+                        const history = all.filter((entry) => {
+                          if (historyFilter === "all") return true;
+                          const cat = getCategory(entry);
+                          return cat === historyFilter || cat === "beide";
+                        });
+
+                        if (history.length === 0) {
+                          const msg = all.length === 0 ? dict.emptyAll : dict.emptyFilter;
+                          historyList.innerHTML = `<li class="empty">${msg}</li>`;
+                        } else {
+                          history.sort((a, b) => new Date(b.rawTimestamp) - new Date(a.rawTimestamp));
+
+                          history.forEach((entry) => {
+                            const cat = getCategory(entry);
+                            const li = document.createElement("li");
+                            li.className = "history-item cat-" + cat;
+
+                            const head = document.createElement("div");
+                            head.className = "item-head";
+
+                            const badge = document.createElement("span");
+                            badge.className = "badge " + cat;
+                            badge.innerText = cat === "training" ? dict.badgeTraining : cat === "zorg" ? dict.badgeCare : dict.badgeBoth;
+
+                            const timeDiv = document.createElement("div");
+                            timeDiv.className = "timestamp";
+                            const dObj = new Date(entry.rawTimestamp);
+                            timeDiv.innerText = !isNaN(dObj) ? dObj.toLocaleDateString(dict.locale) : entry.timestamp;
+
+                            head.appendChild(badge);
+                            head.appendChild(timeDiv);
+
+                            const tagsDiv = document.createElement("div");
+                            tagsDiv.className = "activity-tags";
+
+                            entry.activities.forEach((act) => {
+                              const tag = document.createElement("span");
+                              tag.className = "tag" + (CARE.includes(act) ? " care-tag" : "");
+                              let label = `${getActivityIcon(act)} ${translateActivity(act)}`;
+                              if (act === "Medicatie" && entry.medication) label += `: ${entry.medication}`;
+                              tag.innerText = label;
+                              tagsDiv.appendChild(tag);
+                            });
+
+                            if (entry.duration) {
+                              const durationTag = document.createElement("span");
+                              durationTag.className = "tag duration-tag";
+                              durationTag.innerText = `⏱ ${formatDurationText(entry.duration)}`;
+                              tagsDiv.appendChild(durationTag);
+                            }
+
+                            li.appendChild(head);
+                            li.appendChild(tagsDiv);
+
+                            if (entry.note) {
+                              const noteDiv = document.createElement("div");
+                              noteDiv.className = "entry-note";
+                              noteDiv.innerText = entry.note;
+                              li.appendChild(noteDiv);
+                            }
+
+                            historyList.appendChild(li);
+                          });
+                        }
+                        renderStats();
+                        renderLastExportDate();
+                      }
+
+                      filters.forEach((f) => {
+                        f.addEventListener("click", () => {
+                          historyFilter = f.dataset.filter;
+                          filters.forEach((x) => x.classList.toggle("active", x === f));
+                          renderHistory();
+                        });
+                      });
+
+                      /* ---------- Opslaan ---------- */
+                      saveButton.addEventListener("click", () => {
+                        const dict = t();
+                        const boxes = mode === "training" ? trainingBoxes : zorgBoxes;
+                        const selectedActivities = getChecked(boxes);
+
+                        if (selectedActivities.length === 0) {
+                          alert(mode === "training" ? dict.alertSelectTraining : dict.alertSelectCare);
+                          return;
+                        }
+
+                        if (!datePicker.value) {
+                          alert(dict.alertInvalidDate);
+                          return;
+                        }
+
+                        const selectedDate = new Date(datePicker.value + "T12:00:00");
+                        const todayLocal = new Date();
+                        todayLocal.setMinutes(todayLocal.getMinutes() - todayLocal.getTimezoneOffset());
+                        const todayStr = todayLocal.toISOString().slice(0, 10);
+
+                        if (datePicker.value > todayStr) {
+                          alert(dict.alertFutureDate);
+                          return;
+                        }
+
+                        const medication = medicationInput.value.trim();
+                        if (mode === "zorg" && selectedActivities.includes("Medicatie") && !medication) {
+                          alert(dict.alertMedicationRequired);
+                          return;
+                        }
+
+                        const newEntry = {
+                          category: mode,
+                          activities: selectedActivities,
+                          duration: mode === "training" ? durationSelect.value : null,
+                          timestamp: selectedDate.toLocaleDateString(dict.locale),
+                          rawTimestamp: selectedDate.toISOString()
+                        };
+
+                        if (mode === "zorg") {
+                          if (selectedActivities.includes("Medicatie")) newEntry.medication = medication;
+                          if (noteInput.value.trim()) newEntry.note = noteInput.value.trim();
+                        }
+
+                        const history = getHistory();
+                        history.push(newEntry);
+                        localStorage.setItem("activityHistory", JSON.stringify(history));
+
+                        boxes.forEach((cb) => (cb.checked = false));
+                        resetToDefaults();
+                        updateZorgFields();
+                        renderHistory();
+                      });
+
+                      /* ---------- Back-up ---------- */
+                      exportButton.addEventListener("click", () => {
+                        const dict = t();
+                        const history = getHistory();
+                        if (history.length === 0) {
+                          alert(dict.alertNoExport);
+                          return;
+                        }
+
+                        const dataStr = JSON.stringify(history, null, 2);
+                        const blob = new Blob([dataStr], { type: "application/json" });
+                        const file = new File([blob], "activity_history_backup.json", { type: "application/json" });
+
+                        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                          navigator.share({
+                            title: dict.shareTitle,
+                            files: [file]
+                          }).catch((err) => console.log("Share cancelled:", err));
+                        } else {
+                          const url = URL.createObjectURL(blob);
+                          const a = document.createElement("a");
+                          a.href = url;
+                          a.download = "activity_history_backup.json";
+                          a.click();
+                          URL.revokeObjectURL(url);
+                        }
+
+                        localStorage.setItem("lastExportDate", new Date().toISOString());
+                        renderLastExportDate();
+                      });
+
+                      importButton.addEventListener("click", () => importFileInput.click());
+
+                      importFileInput.addEventListener("change", (event) => {
+                        const dict = t();
+                        const file = event.target.files[0];
+                        if (!file) return;
+
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                          try {
+                            const importedData = JSON.parse(e.target.result);
+                            if (Array.isArray(importedData)) {
+                              localStorage.setItem("activityHistory", JSON.stringify(importedData));
+                              renderHistory();
+                              alert(dict.alertImportSuccess);
+                            } else {
+                              alert(dict.alertImportInvalid);
+                            }
+                          } catch (err) {
+                            alert(dict.alertImportError);
+                          }
+                          importFileInput.value = "";
+                        };
+                        reader.readAsText(file);
+                      });
+
+                      clearButton.addEventListener("click", () => {
+                        if (confirm(t().confirmClear)) {
+                          localStorage.removeItem("activityHistory");
+                          localStorage.removeItem("lastExportDate");
+                          renderHistory();
+                        }
+                      });
+
+                      function renderLastExportDate() {
+                        const dict = t();
+                        const lastExport = localStorage.getItem("lastExportDate");
+                        if (lastExport) {
+                          const exportDate = new Date(lastExport);
+                          const now = new Date();
+                          const diffTime = Math.abs(now - exportDate);
+                          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                          const formattedDate = exportDate.toLocaleDateString(dict.locale);
+
+                          if (diffDays > 30) {
+                            lastExportInfo.innerHTML = dict.lastExportOld(formattedDate);
+                          } else {
+                            lastExportInfo.innerText = dict.lastExport(formattedDate);
+                          }
+                        } else {
+                          lastExportInfo.innerHTML = dict.lastExportNever;
+                        }
+                      }
+
+                      function onStart() {
+                        resetToDefaults();
+                        setMode("training");
+                        applyLanguage();
+                      }
+
+                      onStart();
                     });
-
-                    if (entry.duration) {
-                      const durationTag = document.createElement("span");
-                      durationTag.className = "tag duration-tag";
-                      durationTag.innerText = `⏱ ${formatDurationText(entry.duration)}`;
-                      tagsDiv.appendChild(durationTag);
-                    }
-
-                    li.appendChild(head);
-                    li.appendChild(tagsDiv);
-
-                    if (entry.note) {
-                      const noteDiv = document.createElement("div");
-                      noteDiv.className = "entry-note";
-                      noteDiv.innerText = entry.note;
-                      li.appendChild(noteDiv);
-                    }
-
-                    historyList.appendChild(li);
-                  });
-                }
-                renderStats();
-                renderLastExportDate();
-              }
-
-              filters.forEach((f) => {
-                f.addEventListener("click", () => {
-                  historyFilter = f.dataset.filter;
-                  filters.forEach((x) => x.classList.toggle("active", x === f));
-                  renderHistory();
-                });
-              });
-
-              /* ---------- Opslaan ---------- */
-              saveButton.addEventListener("click", () => {
-                const boxes = mode === "training" ? trainingBoxes : zorgBoxes;
-                const selectedActivities = getChecked(boxes);
-
-                if (selectedActivities.length === 0) {
-                  alert(mode === "training" ? "Kies minstens één trainingsactiviteit." : "Kies minstens één zorgactiviteit.");
-                  return;
-                }
-
-                if (!datePicker.value) {
-                  alert("Please select a valid date.");
-                  return;
-                }
-
-                const selectedDate = new Date(datePicker.value + "T12:00:00");
-                const todayLocal = new Date();
-                todayLocal.setMinutes(todayLocal.getMinutes() - todayLocal.getTimezoneOffset());
-                const todayStr = todayLocal.toISOString().slice(0, 10);
-
-                if (datePicker.value > todayStr) {
-                  alert("You cannot log an activity with a future date.");
-                  return;
-                }
-
-                const medication = medicationInput.value.trim();
-                if (mode === "zorg" && selectedActivities.includes("Medicatie") && !medication) {
-                  alert("Vul de naam (en dosering) van de medicatie in.");
-                  return;
-                }
-
-                const newEntry = {
-                  category: mode,
-                  activities: selectedActivities,
-                  duration: mode === "training" ? durationSelect.value : null,
-                  timestamp: selectedDate.toLocaleDateString(),
-                  rawTimestamp: selectedDate.toISOString()
-                };
-
-                if (mode === "zorg") {
-                  if (selectedActivities.includes("Medicatie")) newEntry.medication = medication;
-                  if (noteInput.value.trim()) newEntry.note = noteInput.value.trim();
-                }
-
-                const history = getHistory();
-                history.push(newEntry);
-                localStorage.setItem("activityHistory", JSON.stringify(history));
-
-                boxes.forEach((cb) => (cb.checked = false));
-                resetToDefaults();
-                updateZorgFields();
-                renderHistory();
-              });
-
-              /* ---------- Back-up ---------- */
-              exportButton.addEventListener("click", () => {
-                const history = getHistory();
-                if (history.length === 0) {
-                  alert("No history to export.");
-                  return;
-                }
-
-                const dataStr = JSON.stringify(history, null, 2);
-                const blob = new Blob([dataStr], { type: "application/json" });
-                const file = new File([blob], "activity_history_backup.json", { type: "application/json" });
-
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                  navigator.share({
-                    title: "Activity History Backup",
-                    files: [file]
-                  }).catch((err) => console.log("Share cancelled:", err));
-                } else {
-                  const url = URL.createObjectURL(blob);
-                  const a = document.createElement("a");
-                  a.href = url;
-                  a.download = "activity_history_backup.json";
-                  a.click();
-                  URL.revokeObjectURL(url);
-                }
-
-                localStorage.setItem("lastExportDate", new Date().toISOString());
-                renderLastExportDate();
-              });
-
-              importButton.addEventListener("click", () => importFileInput.click());
-
-              importFileInput.addEventListener("change", (event) => {
-                const file = event.target.files[0];
-                if (!file) return;
-
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                  try {
-                    const importedData = JSON.parse(e.target.result);
-                    if (Array.isArray(importedData)) {
-                      localStorage.setItem("activityHistory", JSON.stringify(importedData));
-                      renderHistory();
-                      alert("Back-up succesvol geïmporteerd!");
-                    } else {
-                      alert("Ongeldig back-up bestand.");
-                    }
-                  } catch (err) {
-                    alert("Fout bij het lezen van het JSON-bestand.");
-                  }
-                  importFileInput.value = "";
-                };
-                reader.readAsText(file);
-              });
-
-              clearButton.addEventListener("click", () => {
-                if (confirm("Are you sure you want to clear all logged activities?")) {
-                  localStorage.removeItem("activityHistory");
-                  localStorage.removeItem("lastExportDate");
-                  renderHistory();
-                }
-              });
-
-              function renderLastExportDate() {
-                const lastExport = localStorage.getItem("lastExportDate");
-                if (lastExport) {
-                  const exportDate = new Date(lastExport);
-                  const now = new Date();
-                  const diffTime = Math.abs(now - exportDate);
-                  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-                  const formattedDate = exportDate.toLocaleDateString('nl-NL');
-
-                  if (diffDays > 30) {
-                    lastExportInfo.innerHTML = `Laatste export: ${formattedDate} <br><strong style="color: var(--danger);">⚠️ Herinnering: Je laatste export is meer dan een maand geleden!</strong>`;
-                  } else {
-                    lastExportInfo.innerText = `Laatste export: ${formattedDate}`;
-                  }
-                } else {
-                  lastExportInfo.innerHTML = `Laatste export: Nog niet geëxporteerd <br><strong style="color: var(--danger);">⚠️ Vergeet niet een back-up te maken!</strong>`;
-                }
-              }
-
-              function onStart() {
-                resetToDefaults();
-                setMode("training");
-                renderHistory();
-              }
-
-              onStart();
-            });
     </script>
 </body>
 </html>

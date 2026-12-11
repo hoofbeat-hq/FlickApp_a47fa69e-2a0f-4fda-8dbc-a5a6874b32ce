@@ -51,256 +51,263 @@
     <!-- Twee pagina's naast elkaar: veeg om te wisselen -->
     <div class="pager" id="pager">
 
-    <!-- ===================== FLICKA (paard) ===================== -->
-    <div id="view-horse" class="view">
+        <!-- ===================== FLICKA (paard) ===================== -->
+        <div id="view-horse" class="view">
 
-        <div class="stats-header">
-            <div class="stats-title" id="stats-period-title">Deze week</div>
-            <div class="stats-dots">
-                <span class="dot active" data-slide="0"></span>
-                <span class="dot" data-slide="1"></span>
-            </div>
-        </div>
-
-        <div class="stats-carousel" id="stats-carousel">
-            <!-- Pagina 1: Deze week -->
-            <div class="stats-page">
-                <div class="stat s-training"><div class="stat-num" id="stat-week-training">0</div><div class="stat-label" id="lbl-week-training">Trainingen</div></div>
-                <div class="stat s-minutes"><div class="stat-num" id="stat-week-minutes">0</div><div class="stat-label" id="lbl-week-minutes">Minuten</div></div>
-                <div class="stat s-zorg"><div class="stat-num" id="stat-week-zorg">0</div><div class="stat-label" id="lbl-week-zorg">Zorg</div></div>
-            </div>
-
-            <!-- Pagina 2: Deze maand -->
-            <div class="stats-page">
-                <div class="stat s-training"><div class="stat-num" id="stat-month-training">0</div><div class="stat-label" id="lbl-month-training">Trainingen</div></div>
-                <div class="stat s-minutes"><div class="stat-num" id="stat-month-minutes">0</div><div class="stat-label" id="lbl-month-minutes">Minuten</div></div>
-                <div class="stat s-zorg"><div class="stat-num" id="stat-month-zorg">0</div><div class="stat-label" id="lbl-month-zorg">Zorg</div></div>
-            </div>
-        </div>
-
-        <div class="card" id="card" data-mode="training">
-
-            <div class="edit-banner hidden" id="edit-banner">
-                <span id="edit-banner-text">✏️ Activiteit bewerken</span>
-            </div>
-
-            <div class="tabs">
-                <button class="tab active" data-tab="training" id="tab-training">🏇 Training</button>
-                <button class="tab" data-tab="zorg" id="tab-zorg">🩺 Zorg</button>
-            </div>
-
-            <!-- TRAINING -->
-            <div class="section" id="training-section">
-                <div class="checklist">
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="training" value="Longeren">
-                        <span class="activity-icon">🔄</span> <span data-act-label="Longeren">Longeren</span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="training" value="Rijden">
-                        <span class="activity-icon">🏇</span> <span data-act-label="Rijden">Rijden</span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="training" value="Grondwerk">
-                        <span class="activity-icon">👣</span> <span data-act-label="Grondwerk">Grondwerk</span>
-                    </label>
+            <div class="stats-header">
+                <div class="stats-title" id="stats-period-title">Deze week</div>
+                <div class="stats-dots">
+                    <span class="dot active" data-slide="0"></span>
+                    <span class="dot" data-slide="1"></span>
                 </div>
             </div>
 
-            <!-- ZORG -->
-            <div class="section hidden" id="zorg-section">
-                <div class="checklist">
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="zorg" value="Dierenarts">
-                        <span class="activity-icon">🩺</span> <span data-act-label="Dierenarts">Dierenarts</span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="zorg" value="Hoefsmid">
-                        <span class="activity-icon">🔨</span> <span data-act-label="Hoefsmid">Hoefsmid</span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="zorg" value="Medicatie">
-                        <span class="activity-icon">💊</span> <span data-act-label="Medicatie">Medicatie</span>
-                    </label>
+            <div class="stats-carousel" id="stats-carousel">
+                <!-- Pagina 1: Deze week -->
+                <div class="stats-page">
+                    <div class="stat s-training"><div class="stat-num" id="stat-week-training">0</div><div class="stat-label" id="lbl-week-training">Trainingen</div></div>
+                    <div class="stat s-minutes"><div class="stat-num" id="stat-week-minutes">0</div><div class="stat-label" id="lbl-week-minutes">Minuten</div></div>
+                    <div class="stat s-zorg"><div class="stat-num" id="stat-week-zorg">0</div><div class="stat-label" id="lbl-week-zorg">Zorg</div></div>
+                </div>
+
+                <!-- Pagina 2: Deze maand -->
+                <div class="stats-page">
+                    <div class="stat s-training"><div class="stat-num" id="stat-month-training">0</div><div class="stat-label" id="lbl-month-training">Trainingen</div></div>
+                    <div class="stat s-minutes"><div class="stat-num" id="stat-month-minutes">0</div><div class="stat-label" id="lbl-month-minutes">Minuten</div></div>
+                    <div class="stat s-zorg"><div class="stat-num" id="stat-month-zorg">0</div><div class="stat-label" id="lbl-month-zorg">Zorg</div></div>
                 </div>
             </div>
 
-            <div class="field">
-                <label for="date-picker" id="lbl-date">Datum</label>
-                <input type="date" id="date-picker" />
-            </div>
+            <div class="card" id="card" data-mode="training">
 
-            <!-- Alleen bij training -->
-            <div class="field" id="duration-group">
-                <label for="duration-select" id="lbl-duration">Duur</label>
-                <select id="duration-select">
-                    <option value="5">5 min</option>
-                    <option value="10">10 min</option>
-                    <option value="15">15 min</option>
-                    <option value="20" selected>20 min</option>
-                    <option value="25">25 min</option>
-                    <option value="30">30 min</option>
-                    <option value="35">35 min</option>
-                    <option value="40">40 min</option>
-                    <option value="45">45 min</option>
-                    <option value="50">50 min</option>
-                    <option value="55">55 min</option>
-                    <option value="60">60 min (1 uur)</option>
-                    <option value="75">75 min (1 uur 15m)</option>
-                    <option value="90">90 min (1 uur 30m)</option>
-                    <option value="120">120 min (2 uur)</option>
-                    <option value=">120">> 2 uur</option>
-                </select>
-            </div>
-
-            <!-- Alleen bij zorg -->
-            <div class="field hidden" id="medication-group">
-                <label for="medication-input" id="lbl-medication">Medicatie (naam & dosering)</label>
-                <input type="text" id="medication-input" placeholder="bv. Bute 2 g, 2x per dag" autocomplete="off" />
-            </div>
-            <div class="field hidden" id="note-group">
-                <label for="note-input" id="lbl-note">Notitie (optioneel)</label>
-                <textarea id="note-input" placeholder="bv. vaccinatie, nieuwe ijzers, controle over 6 weken..."></textarea>
-            </div>
-
-            <button id="save-btn" class="btn-save">Training opslaan</button>
-            <button id="cancel-edit-btn" class="btn-cancel-edit hidden">Bewerken annuleren</button>
-
-            <details class="more">
-                <summary id="lbl-more">Back-up & beheer</summary>
-                <div class="button-group">
-                    <button id="export-btn" class="btn-export">Geschiedenis exporteren</button>
-                    <button id="import-btn" class="btn-import">Back-up importeren</button>
-                    <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;" />
-                    <button id="clear-btn" class="btn-clear">Geschiedenis wissen</button>
+                <div class="edit-banner hidden" id="edit-banner">
+                    <span id="edit-banner-text">✏️ Activiteit bewerken</span>
                 </div>
-            </details>
-            <div id="last-export-info"></div>
-        </div>
 
-        <div class="history-container">
-            <div class="filters">
-                <button class="filter active" data-filter="all" id="filter-all">Alles</button>
-                <button class="filter" data-filter="training" id="filter-training">🏇 Training</button>
-                <button class="filter" data-filter="zorg" id="filter-zorg">🩺 Zorg</button>
-            </div>
-            <ul id="history-list" class="history-list"></ul>
-        </div>
-    </div>
+                <div class="tabs">
+                    <button class="tab active" data-tab="training" id="tab-training">🏇 Training</button>
+                    <button class="tab" data-tab="zorg" id="tab-zorg">🩺 Zorg</button>
+                </div>
 
-    <!-- ===================== BIBBER & BRITTJE (geiten) ===================== -->
-    <div id="view-goats" class="view">
+                <!-- TRAINING -->
+                <div class="section" id="training-section">
+                    <div class="checklist">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="training" value="Longeren">
+                            <span class="activity-icon">🔄</span> <span data-act-label="Longeren">Longeren</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="training" value="Rijden">
+                            <span class="activity-icon">🏇</span> <span data-act-label="Rijden">Rijden</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="training" value="Grondwerk">
+                            <span class="activity-icon">👣</span> <span data-act-label="Grondwerk">Grondwerk</span>
+                        </label>
+                    </div>
+                </div>
 
-        <div class="g-banner hidden" id="g-banner"></div>
+                <!-- ZORG -->
+                <div class="section hidden" id="zorg-section">
+                    <div class="checklist">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="zorg" value="Dierenarts">
+                            <span class="activity-icon">🩺</span> <span data-act-label="Dierenarts">Dierenarts</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="zorg" value="Hoefsmid">
+                            <span class="activity-icon">🔨</span> <span data-act-label="Hoefsmid">Hoefsmid</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="zorg" value="Medicatie">
+                            <span class="activity-icon">💊</span> <span data-act-label="Medicatie">Medicatie</span>
+                        </label>
+                    </div>
+                </div>
 
-        <div class="stats-header">
-            <div class="stats-title" id="g-stats-title">Status</div>
-            <div class="stats-dots">
-                <span class="g-dot active" data-slide="0"></span>
-                <span class="g-dot" data-slide="1"></span>
-            </div>
-        </div>
-
-        <div class="stats-carousel" id="g-stats-carousel">
-            <!-- Pagina 1: status -->
-            <div class="stats-page">
-                <div class="stat s-vet"><div class="stat-num" id="g-stat-vet">–</div><div class="stat-label" id="g-lbl-stat-vet">Dierenarts</div></div>
-                <div class="stat s-fecal"><div class="stat-num" id="g-stat-fecal">–</div><div class="stat-label" id="g-lbl-stat-fecal">Mest</div></div>
-                <div class="stat s-next" id="g-stat-next-box"><div class="stat-num" id="g-stat-next">0</div><div class="stat-label" id="g-lbl-stat-next">Gepland</div></div>
-            </div>
-
-            <!-- Pagina 2: dit jaar -->
-            <div class="stats-page">
-                <div class="stat s-vet"><div class="stat-num" id="g-year-vet">0</div><div class="stat-label" id="g-lbl-year-vet">Dierenarts</div></div>
-                <div class="stat s-fecal"><div class="stat-num" id="g-year-fecal">0</div><div class="stat-label" id="g-lbl-year-fecal">Mest</div></div>
-                <div class="stat s-total"><div class="stat-num" id="g-year-total">0</div><div class="stat-label" id="g-lbl-year-total">Totaal</div></div>
-            </div>
-        </div>
-
-        <div class="g-upcoming">
-            <div class="stats-title" id="g-upcoming-title">Gepland</div>
-            <ul class="g-upcoming-list" id="g-upcoming-list"></ul>
-        </div>
-
-        <div class="card" id="g-card" data-gmode="vet">
-
-            <div class="edit-banner hidden" id="g-edit-banner">
-                <span id="g-edit-banner-text">✏️ Bewerken</span>
-            </div>
-
-            <div class="tabs">
-                <button class="g-tab active" data-gtab="vet" id="g-tab-vet">🩺 Dierenarts</button>
-                <button class="g-tab" data-gtab="fecal" id="g-tab-fecal">🧪 Mest</button>
-                <button class="g-tab" data-gtab="plan" id="g-tab-plan">📅 Plannen</button>
-            </div>
-
-            <!-- Welke geiten (dierenarts / mest) -->
-            <div class="section" id="g-goat-section">
-                <div class="g-label" id="g-lbl-which">Welke geiten</div>
-                <div class="goat-chips" id="g-chips"></div>
-            </div>
-
-            <div class="field" id="g-date-group">
-                <label for="g-date" id="g-lbl-date">Datum</label>
-                <input type="date" id="g-date" />
-            </div>
-
-            <!-- Uitslag mestonderzoek (per geit) -->
-            <div class="hidden" id="g-fecal-group">
-                <div class="g-label" id="g-lbl-figures">Uitslag per geit</div>
-                <div id="g-fecal-fields"></div>
-            </div>
-
-            <!-- Planning -->
-            <div class="hidden" id="g-plan-group">
                 <div class="field">
-                    <label for="g-plan-kind" id="g-lbl-kind">Wat</label>
-                    <select id="g-plan-kind">
-                        <option value="vet">Dierenarts</option>
-                        <option value="fecal">Mestonderzoek</option>
-                        <option value="other">Anders</option>
+                    <label for="date-picker" id="lbl-date">Datum</label>
+                    <input type="date" id="date-picker" />
+                </div>
+
+                <!-- Alleen bij training -->
+                <div class="field" id="duration-group">
+                    <label for="duration-select" id="lbl-duration">Duur</label>
+                    <select id="duration-select">
+                        <option value="5">5 min</option>
+                        <option value="10">10 min</option>
+                        <option value="15">15 min</option>
+                        <option value="20" selected>20 min</option>
+                        <option value="25">25 min</option>
+                        <option value="30">30 min</option>
+                        <option value="35">35 min</option>
+                        <option value="40">40 min</option>
+                        <option value="45">45 min</option>
+                        <option value="50">50 min</option>
+                        <option value="55">55 min</option>
+                        <option value="60">60 min (1 uur)</option>
+                        <option value="75">75 min (1 uur 15m)</option>
+                        <option value="90">90 min (1 uur 30m)</option>
+                        <option value="120">120 min (2 uur)</option>
+                        <option value=">120">> 2 uur</option>
                     </select>
                 </div>
-                <div class="field">
-                    <label for="g-plan-date" id="g-lbl-due">Uiterlijk op</label>
-                    <input type="date" id="g-plan-date" />
+
+                <!-- Alleen bij zorg -->
+                <div class="field hidden" id="medication-group">
+                    <label for="medication-input" id="lbl-medication">Medicatie (naam & dosering)</label>
+                    <input type="text" id="medication-input" placeholder="bv. Bute 2 g, 2x per dag" autocomplete="off" />
+                </div>
+                <div class="field hidden" id="note-group">
+                    <label for="note-input" id="lbl-note">Notitie (optioneel)</label>
+                    <textarea id="note-input" placeholder="bv. vaccinatie, nieuwe ijzers, controle over 6 weken..."></textarea>
+                </div>
+
+                <button id="save-btn" class="btn-save">Training opslaan</button>
+                <button id="cancel-edit-btn" class="btn-cancel-edit hidden">Bewerken annuleren</button>
+
+                <details class="more">
+                    <summary id="lbl-more">Back-up & beheer</summary>
+                    <div class="button-group">
+                        <button id="export-btn" class="btn-export">Geschiedenis exporteren</button>
+                        <button id="import-btn" class="btn-import">Back-up importeren</button>
+                        <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;" />
+                        <button id="clear-btn" class="btn-clear">Geschiedenis wissen</button>
+                    </div>
+                </details>
+                <div id="last-export-info"></div>
+            </div>
+
+            <div class="history-container">
+                <div class="filters">
+                    <button class="filter active" data-filter="all" id="filter-all">Alles</button>
+                    <button class="filter" data-filter="training" id="filter-training">🏇 Training</button>
+                    <button class="filter" data-filter="zorg" id="filter-zorg">🩺 Zorg</button>
+                </div>
+                <ul id="history-list" class="history-list"></ul>
+            </div>
+        </div>
+
+        <!-- ===================== BIBBER & BRITTJE (geiten) ===================== -->
+        <div id="view-goats" class="view">
+
+            <div class="g-banner hidden" id="g-banner"></div>
+
+            <div class="stats-header">
+                <div class="stats-title" id="g-stats-title">Status</div>
+                <div class="stats-dots">
+                    <span class="g-dot active" data-slide="0"></span>
+                    <span class="g-dot" data-slide="1"></span>
                 </div>
             </div>
 
-            <div class="field" id="g-note-group">
-                <label for="g-note" id="g-lbl-note">Wat is er gebeurd? (optioneel)</label>
-                <textarea id="g-note" rows="3"></textarea>
-            </div>
-
-            <div class="field" id="g-next-group">
-                <label for="g-next-date" id="g-lbl-next">Volgende gepland op (optioneel)</label>
-                <input type="date" id="g-next-date" />
-            </div>
-
-            <button id="g-save-btn" class="btn-save">Dierenartsbezoek opslaan</button>
-            <button id="g-cancel-edit-btn" class="btn-cancel-edit hidden">Bewerken annuleren</button>
-
-            <details class="more">
-                <summary id="g-lbl-more">Back-up & beheer geiten</summary>
-                <div class="button-group">
-                    <button id="g-export-btn" class="btn-export">Geitengegevens exporteren</button>
-                    <button id="g-import-btn" class="btn-import">Back-up importeren</button>
-                    <input type="file" id="g-import-file" accept=".json,application/json" style="display: none;" />
-                    <button id="g-clear-btn" class="btn-clear">Geitengegevens wissen</button>
+            <div class="stats-carousel" id="g-stats-carousel">
+                <!-- Pagina 1: status -->
+                <div class="stats-page">
+                    <div class="stat s-vet"><div class="stat-num" id="g-stat-vet">–</div><div class="stat-label" id="g-lbl-stat-vet">Dierenarts</div></div>
+                    <div class="stat s-fecal"><div class="stat-num" id="g-stat-fecal">–</div><div class="stat-label" id="g-lbl-stat-fecal">Mest</div></div>
+                    <div class="stat s-next" id="g-stat-next-box"><div class="stat-num" id="g-stat-next">0</div><div class="stat-label" id="g-lbl-stat-next">Gepland</div></div>
                 </div>
-            </details>
-            <div id="g-last-export-info"></div>
-        </div>
 
-        <div class="history-container">
-            <div class="filters">
-                <button class="g-filter active" data-gfilter="all" id="g-filter-all">Alles</button>
-                <button class="g-filter" data-gfilter="vet" id="g-filter-vet">🩺 Dierenarts</button>
-                <button class="g-filter" data-gfilter="fecal" id="g-filter-fecal">🧪 Mest</button>
+                <!-- Pagina 2: dit jaar -->
+                <div class="stats-page">
+                    <div class="stat s-vet"><div class="stat-num" id="g-year-vet">0</div><div class="stat-label" id="g-lbl-year-vet">Dierenarts</div></div>
+                    <div class="stat s-fecal"><div class="stat-num" id="g-year-fecal">0</div><div class="stat-label" id="g-lbl-year-fecal">Mest</div></div>
+                    <div class="stat s-total"><div class="stat-num" id="g-year-total">0</div><div class="stat-label" id="g-lbl-year-total">Totaal</div></div>
+                </div>
             </div>
-            <ul id="g-history-list" class="history-list"></ul>
+
+            <div class="g-upcoming">
+                <div class="stats-title" id="g-upcoming-title">Gepland</div>
+                <ul class="g-upcoming-list" id="g-upcoming-list"></ul>
+            </div>
+
+            <div class="card" id="g-card" data-gmode="vet">
+
+                <div class="edit-banner hidden" id="g-edit-banner">
+                    <span id="g-edit-banner-text">✏️ Bewerken</span>
+                </div>
+
+                <div class="tabs">
+                    <button class="g-tab active" data-gtab="vet" id="g-tab-vet">🩺 Dierenarts</button>
+                    <button class="g-tab" data-gtab="fecal" id="g-tab-fecal">🧪 Mest</button>
+                    <button class="g-tab" data-gtab="plan" id="g-tab-plan">📅 Plannen</button>
+                </div>
+
+                <!-- Welke geiten (dierenarts) -->
+                <div class="section" id="g-goat-section">
+                    <div class="g-label" id="g-lbl-which">Welke geiten</div>
+                    <div class="goat-chips" id="g-chips"></div>
+                </div>
+
+                <div class="field" id="g-date-group">
+                    <label for="g-date" id="g-lbl-date">Datum</label>
+                    <input type="date" id="g-date" />
+                </div>
+
+                <!-- Uitslag mestonderzoek (DGZ plakken + dynamische regels) -->
+                <div class="hidden" id="g-fecal-group">
+                    <div class="g-dgz-paste">
+                        <label for="g-dgz-raw" id="g-lbl-paste">📋 Plak DGZ-uitslag</label>
+                        <textarea id="g-dgz-raw" rows="3" placeholder="Kopieer de resultaten uit het DGZ-verslag en plak ze hier..."></textarea>
+                        <button type="button" id="g-parse-btn" class="btn-parse">Uitslag uitlezen</button>
+                    </div>
+
+                    <div class="g-label" id="g-lbl-figures">Uitslag mengstaal</div>
+                    <div id="g-fecal-rows" class="g-fecal-rows"></div>
+                    <button type="button" id="g-add-row-btn" class="btn-add-row">+ Regel toevoegen</button>
+                </div>
+
+                <!-- Planning -->
+                <div class="hidden" id="g-plan-group">
+                    <div class="field">
+                        <label for="g-plan-kind" id="g-lbl-kind">Wat</label>
+                        <select id="g-plan-kind">
+                            <option value="vet">Dierenarts</option>
+                            <option value="fecal">Mestonderzoek</option>
+                            <option value="other">Anders</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="g-plan-date" id="g-lbl-due">Uiterlijk op</label>
+                        <input type="date" id="g-plan-date" />
+                    </div>
+                </div>
+
+                <div class="field" id="g-note-group">
+                    <label for="g-note" id="g-lbl-note">Wat is er gebeurd? (optioneel)</label>
+                    <textarea id="g-note" rows="3"></textarea>
+                </div>
+
+                <div class="field" id="g-next-group">
+                    <label for="g-next-date" id="g-lbl-next">Volgende gepland op (optioneel)</label>
+                    <input type="date" id="g-next-date" />
+                </div>
+
+                <button id="g-save-btn" class="btn-save">Dierenartsbezoek opslaan</button>
+                <button id="g-cancel-edit-btn" class="btn-cancel-edit hidden">Bewerken annuleren</button>
+
+                <details class="more">
+                    <summary id="g-lbl-more">Back-up & beheer geiten</summary>
+                    <div class="button-group">
+                        <button id="g-export-btn" class="btn-export">Geitengegevens exporteren</button>
+                        <button id="g-import-btn" class="btn-import">Back-up importeren</button>
+                        <input type="file" id="g-import-file" accept=".json,application/json" style="display: none;" />
+                        <button id="g-clear-btn" class="btn-clear">Geitengegevens wissen</button>
+                    </div>
+                </details>
+                <div id="g-last-export-info"></div>
+            </div>
+
+            <div class="history-container">
+                <div class="filters">
+                    <button class="g-filter active" data-gfilter="all" id="g-filter-all">Alles</button>
+                    <button class="g-filter" data-gfilter="vet" id="g-filter-vet">🩺 Dierenarts</button>
+                    <button class="g-filter" data-gfilter="fecal" id="g-filter-fecal">🧪 Mest</button>
+                </div>
+                <ul id="g-history-list" class="history-list"></ul>
+            </div>
         </div>
-    </div>
 
     </div><!-- /pager -->
 

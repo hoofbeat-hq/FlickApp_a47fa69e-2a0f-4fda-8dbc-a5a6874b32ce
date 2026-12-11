@@ -1056,55 +1056,157 @@ body[data-animal="goats"] .pager-thumb {
         accent-color: var(--mode);
     }
 
-.g-fecal-goat {
+.g-dgz-paste {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
     background: var(--surface-2);
-    border: 1px solid var(--border);
+    border: 1px dashed var(--fecal);
     border-radius: 12px;
     padding: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
 }
 
-.g-fecal-title {
-    font-weight: 700;
+    .g-dgz-paste label {
+        font-size: 0.7rem;
+        color: #d8b4fe;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    .g-dgz-paste textarea {
+        font-size: 0.85rem;
+        min-height: 62px;
+        background-color: var(--bg);
+    }
+
+.btn-parse {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    border-radius: 9px;
+    background: var(--fecal-soft);
+    color: #d8b4fe;
+    border: 1px solid rgba(192, 132, 252, 0.4);
+}
+
+.g-fecal-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     margin-bottom: 8px;
 }
 
-.g-fecal-grid {
+.g-fecal-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: 1.25fr 1fr auto;
+    gap: 6px;
+    align-items: center;
 }
 
-.g-param {
+    .g-fecal-row select,
+    .g-fecal-row input {
+        padding: 9px 10px;
+        font-size: 0.9rem;
+    }
+
+.btn-add-row {
+    width: 100%;
+    padding: 9px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+}
+
+    .btn-add-row:active {
+        background: var(--surface-2);
+    }
+
+#g-card .field {
+    margin-bottom: 14px;
+}
+
+/* Historiek geiten */
+.g-filter {
+    flex: 1;
+    padding: 9px 4px;
+    font-size: 0.85rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+    .g-filter.active[data-gfilter="all"] {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+    }
+
+    .g-filter.active[data-gfilter="vet"] {
+        background: var(--zorg);
+        color: var(--zorg-ink);
+        border-color: var(--zorg);
+    }
+
+    .g-filter.active[data-gfilter="fecal"] {
+        background: var(--fecal);
+        color: var(--fecal-ink);
+        border-color: var(--fecal);
+    }
+
+.history-item.g-vet {
+    border-left-color: var(--zorg);
+    background: linear-gradient(0deg, var(--zorg-soft), var(--zorg-soft)), var(--surface);
+}
+
+.history-item.g-fecal {
+    border-left-color: var(--fecal);
+    background: linear-gradient(0deg, var(--fecal-soft), var(--fecal-soft)), var(--surface);
+}
+
+.badge.g-vet {
+    background: var(--zorg);
+    color: var(--zorg-ink);
+}
+
+.badge.g-fecal {
+    background: var(--fecal);
+    color: var(--fecal-ink);
+}
+
+.tag.goat-tag {
+    background-color: var(--goat-soft);
+    color: var(--goat);
+}
+
+.tag.param-tag {
+    background-color: var(--fecal-soft);
+    color: #d8b4fe;
+}
+
+    .tag.param-tag.is-positive {
+        background-color: rgba(255, 89, 100, 0.16);
+        color: #ff8a92;
+        border: 1px solid rgba(255, 89, 100, 0.35);
+    }
+
+.g-results {
+    margin-top: 10px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
 }
 
-    .g-param label {
-        font-size: 0.68rem;
-        color: var(--muted);
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-    }
-
-    .g-param input {
-        width: 100%;
-        padding: 9px 10px;
-        font-size: 1rem;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        font-family: inherit;
-        background-color: var(--bg);
-        color: var(--text);
-        -webkit-appearance: none;
-        appearance: none;
-    }
-
-        .g-param input:focus {
-            outline: none;
-            border-color: var(--mode);
+.g-result-goat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
         }
 
 #g-card .field {

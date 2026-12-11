@@ -9,14 +9,29 @@
 document.addEventListener("DOMContentLoaded", () => {
     const GOAT_FILE = "flickgoats.json";
     const GOATS = ["Bibber", "Brittje"];
-    // Uitslag mestonderzoek: pas deze lijst aan als jouw labuitslag andere waarden heeft
-    const PARAMS = [
-        { key: "strongyles", unit: "EPG" },
-        { key: "coccidia", unit: "OPG" },
-        { key: "nematodirus", unit: "EPG" },
-        { key: "tapeworm", unit: "EPG" }
+    const PARAM_KEYS = [
+        "strongyles",
+        "oocysten",
+        "eimeria_ni",
+        "eimeria_sp",
+        "longworm",
+        "fasciola",
+        "nematodirus",
+        "tapeworm",
+        "other"
     ];
     const KIND_ICON = { vet: "🩺", fecal: "🧪", other: "📌" };
+
+    // Herkenningsregels voor DGZ-uitslagen (specifieke namen eerst)
+    const DGZ_RULES = [
+        { key: "eimeria_ni", patterns: [/eimeria\s*ninakohlyakimovae/i] },
+        { key: "eimeria_sp", patterns: [/eimeria\s*sp\.?/i] },
+        { key: "oocysten", patterns: [/o[öo]cysten/i] },
+        { key: "strongyles", patterns: [/strongyliden/i] },
+        { key: "fasciola", patterns: [/fasciola(\s*hepatica)?/i, /leverbot/i] },
+        { key: "nematodirus", patterns: [/nematodirus/i] },
+        { key: "tapeworm", patterns: [/lintworm/i, /moniezia/i] }
+    ];
 
     const I18N = {
         nl: {
@@ -45,13 +60,23 @@ document.addEventListener("DOMContentLoaded", () => {
             notePhFecal: "bv. advies van de dierenarts, wel of niet ontwormen...",
             notePlan: "Omschrijving",
             notePhPlan: "bv. nieuw mestonderzoek na het ontwormen",
+            pasteLabel: "📋 Plak DGZ-uitslag",
+            pastePlaceholder: "Kopieer de resultaten uit het DGZ-verslag en plak ze hier...",
+            parseBtn: "Uitslag uitlezen",
+            addRowBtn: "+ Regel toevoegen",
+            resultPlaceholder: "bv. Negatief, Positief <100",
             figures: "Uitslag mengstaal",
             mixedSample: "Mengstaal",
             params: {
                 strongyles: "Strongyliden",
-                coccidia: "Coccidiën",
+                oocysten: "Oöcysten",
+                eimeria_ni: "Eimeria ninakohlyakimovae",
+                eimeria_sp: "Eimeria sp.",
+                longworm: "Longwormen (Baermann)",
+                fasciola: "Leverbot (Fasciola)",
                 nematodirus: "Nematodirus",
-                tapeworm: "Lintworm"
+                tapeworm: "Lintworm",
+                other: "Anders"
             },
             nextVet: "Volgende dierenarts gepland op (optioneel)",
             nextFecal: "Volgend mestonderzoek gepland op (optioneel)",
@@ -80,7 +105,8 @@ document.addEventListener("DOMContentLoaded", () => {
             alertFutureDate: "Je kunt geen gebeurtenis in de toekomst opslaan. Gebruik 'Plannen' of 'Volgende gepland op'.",
             alertPlanDate: "Kies een datum voor de planning.",
             alertPlanNote: "Geef een omschrijving voor deze planning.",
-            alertFecalEmpty: "Vul minstens één veld in (een uitslag of een opmerking).",
+            alertFecalEmpty: "Vul minstens één uitslagregel of opmerking in.",
+            alertParseEmpty: "Kon geen bekende DGZ-resultaten herkennen in deze tekst. Voeg ze handmatig toe via '+ Regel toevoegen'.",
             alertNotLoaded: "De geitengegevens zijn nog niet geladen. Probeer het zo opnieuw.",
             bannerLoading: "Geitengegevens laden...",
             bannerFail: "⚠️ Geitengegevens niet geladen. Tik om opnieuw te proberen",
@@ -124,13 +150,23 @@ document.addEventListener("DOMContentLoaded", () => {
             notePhFecal: "e.g. advice from the vet, deworm or not...",
             notePlan: "Description",
             notePhPlan: "e.g. new fecal test after deworming",
+            pasteLabel: "📋 Paste DGZ results",
+            pastePlaceholder: "Copy the results block from the DGZ report and paste it here...",
+            parseBtn: "Parse results",
+            addRowBtn: "+ Add row",
+            resultPlaceholder: "e.g. Negative, Positive <100",
             figures: "Results (mixed sample)",
             mixedSample: "Mixed sample",
             params: {
                 strongyles: "Strongyles",
-                coccidia: "Coccidia",
+                oocysten: "Oocysts",
+                eimeria_ni: "Eimeria ninakohlyakimovae",
+                eimeria_sp: "Eimeria sp.",
+                longworm: "Lungworms (Baermann)",
+                fasciola: "Liver fluke (Fasciola)",
                 nematodirus: "Nematodirus",
-                tapeworm: "Tapeworm"
+                tapeworm: "Tapeworm",
+                other: "Other"
             },
             nextVet: "Next vet visit planned for (optional)",
             nextFecal: "Next fecal test planned for (optional)",
@@ -159,7 +195,8 @@ document.addEventListener("DOMContentLoaded", () => {
             alertFutureDate: "You cannot log an event in the future. Use 'Plan' or 'Next planned for'.",
             alertPlanDate: "Please select a date for the plan.",
             alertPlanNote: "Please enter a description for this plan.",
-            alertFecalEmpty: "Please fill in at least one field (a result or a remark).",
+            alertFecalEmpty: "Please enter at least one result row or a remark.",
+            alertParseEmpty: "Could not recognize any DGZ results in this text. Add them manually using '+ Add row'.",
             alertNotLoaded: "The goat data has not been loaded yet. Please try again in a moment.",
             bannerLoading: "Loading goat data...",
             bannerFail: "⚠️ Goat data not loaded. Tap to retry",
@@ -207,7 +244,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const dateGroup = $("g-date-group");
     const dateInput = $("g-date");
     const fecalGroup = $("g-fecal-group");
-    const fecalFields = $("g-fecal-fields");
+    const dgzRawInput = $("g-dgz-raw");
+    const parseBtn = $("g-parse-btn");
+    const fecalRowsEl = $("g-fecal-rows");
+    const addRowBtn = $("g-add-row-btn");
     const planGroup = $("g-plan-group");
     const planKind = $("g-plan-kind");
     const planDate = $("g-plan-date");
@@ -233,10 +273,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let saving = false;
     let saveQueued = false;
     let retryTimer = null;
-    let bannerKind = null;      // null | "loading" | "fail"
-    let gMode = "vet";          // "vet" | "fecal" | "plan"
+    let bannerKind = null;
+    let gMode = "vet";
     let gFilter = "all";
-    let editing = null;         // { kind: "entry" | "plan", id }
+    let editing = null;
     let animal = "horse";
 
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -245,12 +285,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const r = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
         const entries = Array.isArray(r.entries) ? r.entries.filter((e) => e && typeof e === "object") : [];
         const planned = Array.isArray(r.planned) ? r.planned.filter((p) => p && typeof p === "object") : [];
-        entries.forEach((e) => { if (!e.id) e.id = uid(); if (!Array.isArray(e.goats)) e.goats = []; });
+        entries.forEach((e) => {
+            if (!e.id) e.id = uid();
+            if (!Array.isArray(e.goats)) e.goats = [];
+            if (e.type === "fecal" && !Array.isArray(e.results)) e.results = [];
+        });
         planned.forEach((p) => { if (!p.id) p.id = uid(); });
         return { entries, planned, settings: r.settings && typeof r.settings === "object" ? r.settings : {} };
     }
 
-    const snapshot = () => ({ version: 1, entries: state.entries, planned: state.planned, settings: state.settings });
+    const snapshot = () => ({ version: 2, entries: state.entries, planned: state.planned, settings: state.settings });
 
     /* ---------- Datumhulpjes ---------- */
     function todayStr() {
@@ -341,7 +385,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Wijzigingen van een ander toestel ophalen (zonder lokale wijzigingen te overschrijven)
     async function refresh() {
         if (!loaded) { load(); return; }
         try {
@@ -369,7 +412,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const ANIMALS = ["horse", "goats"];
     const panes = [viewHorse, viewGoats];
 
-    // De pager is zo hoog als de pagina die je bekijkt (geen lege ruimte onder de kortste pagina)
     function syncPagerHeight() {
         const pane = panes[ANIMALS.indexOf(animal)];
         if (pane && pane.offsetHeight) pager.style.height = pane.offsetHeight + "px";
@@ -408,7 +450,7 @@ document.addEventListener("DOMContentLoaded", () => {
         panes.forEach((p) => ro.observe(p));
     }
 
-    /* ---------- Status-carrousel geiten (zelfde opbouw als bij Flicka) ---------- */
+    /* ---------- Status-carrousel geiten ---------- */
     function updateStatsTitle() {
         const width = gCarousel.clientWidth || 350;
         const idx = Math.round(gCarousel.scrollLeft / width);
@@ -420,7 +462,7 @@ document.addEventListener("DOMContentLoaded", () => {
         gCarousel.scrollTo({ left: parseInt(dot.dataset.slide, 10) * gCarousel.clientWidth, behavior: "smooth" });
     }));
 
-    /* ---------- Formulier: geiten-chips en uitslagvelden ---------- */
+    /* ---------- Formulier: geiten-chips ---------- */
     function buildChips() {
         chipsEl.innerHTML = "";
         GOATS.forEach((name) => {
@@ -437,67 +479,125 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Mestonderzoek is een mengstaal van beide geiten: één set uitslagvelden
-    function buildFecalFields() {
-        fecalFields.innerHTML = "";
-        const box = document.createElement("div");
-        box.className = "g-fecal-goat";
-
-        const grid = document.createElement("div");
-        grid.className = "g-fecal-grid";
-
-        PARAMS.forEach((p) => {
-            const wrap = document.createElement("div");
-            wrap.className = "g-param";
-            const lbl = document.createElement("label");
-            lbl.htmlFor = `g-fec-${p.key}`;
-            lbl.dataset.paramLabel = p.key;
-            const input = document.createElement("input");
-            input.type = "number";
-            input.inputMode = "decimal";
-            input.min = "0";
-            input.step = "any";
-            input.placeholder = "–";
-            input.id = `g-fec-${p.key}`;
-            input.dataset.param = p.key;
-            wrap.append(lbl, input);
-            grid.appendChild(wrap);
-        });
-
-        box.appendChild(grid);
-        fecalFields.appendChild(box);
-    }
-
     const chipBoxes = () => Array.from(chipsEl.querySelectorAll("input"));
     const checkedGoats = () => chipBoxes().filter((c) => c.checked).map((c) => c.value);
 
-    function collectResults() {
-        const results = {};
-        PARAMS.forEach((p) => {
-            const el = $(`g-fec-${p.key}`);
-            const v = el ? el.value.trim() : "";
-            if (v !== "") {
-                const n = Number(v);
-                if (!isNaN(n) && n >= 0) results[p.key] = n;
-            }
-        });
-        return results;
+    /* ---------- Formulier: DGZ-parser & dynamische regels ---------- */
+    function formatDgzValue(val) {
+        return val
+            .replace(/^positief/i, "Positief")
+            .replace(/^negatief/i, "Negatief");
     }
 
-    // Oudere uitslagen waren per geit opgeslagen ({Bibber: {...}, Brittje: {...}})
-    const isLegacyResults = (r) => !!r && Object.keys(r).some((k) => GOATS.includes(k));
+    function extractDgzValue(textAfter, nextLine) {
+        const clean = textAfter.replace(/^[:\-–\s]+/, "").trim();
+        const match = clean.match(/^(positief|negatief|[<>]?\s*\d+(?:[.,]\d+)?(?:\s*(?:epg|opg|\+))?)(?:\s+([<>]?\s*\d+(?:[.,]\d+)?|\++))?/i);
+        if (match) {
+            const val = [match[1], match[2]].filter(Boolean).join(" ").trim();
+            return formatDgzValue(val);
+        }
+        if (nextLine && /^(positief|negatief|[<>]?\s*\d+)/i.test(nextLine)) {
+            return extractDgzValue(nextLine, null);
+        }
+        return null;
+    }
 
-    function flatResults(r) {
-        if (!r) return {};
-        if (!isLegacyResults(r)) return r;
-        const out = {};
-        GOATS.forEach((name) => {
-            const o = r[name] || {};
-            PARAMS.forEach((p) => {
-                if (out[p.key] === undefined && o[p.key] !== undefined && o[p.key] !== null) out[p.key] = o[p.key];
-            });
+    function parseDgzText(rawText) {
+        const normalized = rawText
+            .replace(/\r/g, "")
+            .replace(/eimeria\s*\n\s*ninakohlyakimovae/gi, "Eimeria ninakohlyakimovae")
+            .replace(/\t+/g, " ");
+
+        const lines = normalized.split("\n").map((l) => l.trim()).filter(Boolean);
+        const found = [];
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+
+            // Baermann-tabel bovenaan het DGZ-verslag
+            if (/longworm/i.test(line)) {
+                const lookahead = lines.slice(i, i + 5).join(" ");
+                const res = lookahead.match(/\b(positief|negatief)\b/i);
+                if (res && !found.some((f) => f.param === "longworm")) {
+                    found.push({ param: "longworm", value: formatDgzValue(res[1]) });
+                }
+                continue;
+            }
+
+            for (const rule of DGZ_RULES) {
+                for (const rx of rule.patterns) {
+                    const m = line.match(rx);
+                    if (m) {
+                        const after = line.slice(m.index + m[0].length);
+                        const value = extractDgzValue(after, lines[i + 1]);
+                        if (value && !found.some((f) => f.param === rule.key)) {
+                            found.push({ param: rule.key, value });
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        return found;
+    }
+
+    function addFecalRow(param = "strongyles", value = "") {
+        const d = dict();
+        const row = document.createElement("div");
+        row.className = "g-fecal-row";
+
+        const select = document.createElement("select");
+        PARAM_KEYS.forEach((key) => {
+            const opt = document.createElement("option");
+            opt.value = key;
+            opt.text = d.params[key] || key;
+            if (key === param) opt.selected = true;
+            select.appendChild(opt);
         });
-        return out;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = value;
+        input.placeholder = d.resultPlaceholder;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "icon-btn delete-btn";
+        delBtn.title = d.deleteTitle;
+        delBtn.innerText = "✕";
+        delBtn.addEventListener("click", () => row.remove());
+
+        row.append(select, input, delBtn);
+        fecalRowsEl.appendChild(row);
+    }
+
+    function runDgzParser() {
+        const raw = dgzRawInput.value.trim();
+        if (!raw) return;
+        const items = parseDgzText(raw);
+        if (!items.length) {
+            alert(dict().alertParseEmpty);
+            return;
+        }
+        fecalRowsEl.innerHTML = "";
+        items.forEach((item) => addFecalRow(item.param, item.value));
+        dgzRawInput.value = "";
+    }
+
+    dgzRawInput.addEventListener("paste", () => {
+        setTimeout(runDgzParser, 50);
+    });
+    parseBtn.addEventListener("click", runDgzParser);
+    addRowBtn.addEventListener("click", () => addFecalRow("strongyles", ""));
+
+    function collectResults() {
+        const list = [];
+        fecalRowsEl.querySelectorAll(".g-fecal-row").forEach((row) => {
+            const param = row.querySelector("select").value;
+            const value = row.querySelector("input").value.trim();
+            if (value) list.push({ param, value });
+        });
+        return list;
     }
 
     function resetForm() {
@@ -508,8 +608,10 @@ document.addEventListener("DOMContentLoaded", () => {
         noteInput.value = "";
         planKind.value = "vet";
         planDate.value = "";
+        dgzRawInput.value = "";
+        fecalRowsEl.innerHTML = "";
+        addFecalRow("strongyles", "");
         chipBoxes().forEach((c) => (c.checked = true));
-        fecalFields.querySelectorAll("input").forEach((i) => (i.value = ""));
     }
 
     function updateLabels() {
@@ -527,7 +629,7 @@ document.addEventListener("DOMContentLoaded", () => {
         card.dataset.gmode = m;
         tabs.forEach((tb) => tb.classList.toggle("active", tb.dataset.gtab === m));
         const isEvent = m !== "plan";
-        goatSection.classList.toggle("hidden", m !== "vet");   // bij mestonderzoek: mengstaal, geen keuze per geit
+        goatSection.classList.toggle("hidden", m !== "vet");
         dateGroup.classList.toggle("hidden", !isEvent);
         fecalGroup.classList.toggle("hidden", m !== "fecal");
         planGroup.classList.toggle("hidden", m !== "plan");
@@ -536,7 +638,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     tabs.forEach((tb) => tb.addEventListener("click", () => {
-        if (editing) return;   // tijdens het bewerken blijft het type gelijk
+        if (editing) return;
         setMode(tb.dataset.gtab);
     }));
 
@@ -567,16 +669,17 @@ document.addEventListener("DOMContentLoaded", () => {
         resetForm();
         setMode(entry.type === "fecal" ? "fecal" : "vet");
 
-        if (entry.type !== "fecal") {
+        if (entry.type === "fecal") {
+            fecalRowsEl.innerHTML = "";
+            const rows = Array.isArray(entry.results) ? entry.results : [];
+            if (rows.length) rows.forEach((r) => addFecalRow(r.param, r.value));
+            else addFecalRow("strongyles", "");
+        } else {
             chipBoxes().forEach((c) => (c.checked = (entry.goats || []).includes(c.value)));
         }
+
         dateInput.value = toLocalDateStr(entry.rawTimestamp) || todayStr();
         noteInput.value = entry.note || "";
-        const flat = flatResults(entry.results);
-        fecalFields.querySelectorAll("input").forEach((i) => {
-            const val = flat[i.dataset.param];
-            i.value = val === undefined || val === null ? "" : val;
-        });
         renderAll();
         card.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -624,7 +727,6 @@ document.addEventListener("DOMContentLoaded", () => {
     /* ---------- Opslaan ---------- */
     function saveEvent() {
         const d = dict();
-        // Mestonderzoek = mengstaal van alle geiten; bij een dierenartsbezoek kies je de geiten
         const goats = gMode === "fecal" ? GOATS.slice() : checkedGoats();
         if (!goats.length) { alert(d.alertSelectGoat); return; }
         if (!dateInput.value) { alert(d.alertInvalidDate); return; }
@@ -632,8 +734,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const note = noteInput.value.trim();
         const results = gMode === "fecal" ? collectResults() : null;
-        // Geen enkel veld is verplicht, maar er moet wel minstens één veld zijn ingevuld
-        if (gMode === "fecal" && Object.keys(results).length === 0 && !note) {
+        if (gMode === "fecal" && results.length === 0 && !note) {
             alert(d.alertFecalEmpty);
             return;
         }
@@ -661,11 +762,9 @@ document.addEventListener("DOMContentLoaded", () => {
         entry.created = new Date().toISOString();
         state.entries.push(entry);
 
-        // Een nieuw bezoek / mestonderzoek rondt openstaande planning van hetzelfde soort af
         state.planned.forEach((p) => {
             if (!p.done && p.kind === gMode) { p.done = true; p.doneAt = entry.created; }
         });
-        // Optioneel meteen de volgende keer inplannen
         if (nextDate.value) {
             state.planned.push({ id: uid(), kind: gMode, due: nextDate.value, note: "", done: false, created: entry.created });
         }
@@ -736,7 +835,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return list.reduce((a, b) => (new Date(a.rawTimestamp) > new Date(b.rawTimestamp) ? a : b));
         };
 
-        // Pagina 1: dagen sinds laatste bezoek / mestonderzoek + aantal open plannen
         const v = lastOf("vet");
         const f = lastOf("fecal");
         setNum($("g-stat-vet"), v ? Math.max(0, daysSince(v.rawTimestamp)) : "–", d.unitDays);
@@ -746,7 +844,6 @@ document.addEventListener("DOMContentLoaded", () => {
         setNum($("g-stat-next"), open.length);
         $("g-stat-next-box").classList.toggle("overdue", open.some((p) => daysUntil(p.due) < 0));
 
-        // Pagina 2: aantallen dit jaar
         const year = new Date().getFullYear();
         const inYear = state.entries.filter((e) => new Date(e.rawTimestamp).getFullYear() === year);
         const vets = inYear.filter((e) => e.type !== "fecal").length;
@@ -869,8 +966,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const tags = document.createElement("div");
                 tags.className = "activity-tags";
-                const mixed = type === "fecal" && !isLegacyResults(entry.results);
-                if (mixed) {
+                if (type === "fecal") {
                     const tag = document.createElement("span");
                     tag.className = "tag goat-tag";
                     tag.innerText = `🐐 ${d.mixedSample}`;
@@ -886,34 +982,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 li.appendChild(tags);
 
                 // Uitslag mestonderzoek (mengstaal)
-                if (type === "fecal" && entry.results) {
+                if (type === "fecal" && Array.isArray(entry.results) && entry.results.length) {
                     const wrap = document.createElement("div");
                     wrap.className = "g-results";
-                    const addRow = (res, name) => {
-                        const parts = PARAMS.filter((p) => res[p.key] !== undefined && res[p.key] !== null);
-                        if (!parts.length) return;
-                        const row = document.createElement("div");
-                        row.className = "g-result-goat";
-                        if (name) {
-                            const label = document.createElement("span");
-                            label.className = "g-result-name";
-                            label.innerText = name;
-                            row.appendChild(label);
-                        }
-                        parts.forEach((p) => {
-                            const tag = document.createElement("span");
-                            tag.className = "tag param-tag";
-                            tag.innerText = `${d.params[p.key]} ${Number(res[p.key]).toLocaleString(locale())} ${p.unit}`;
-                            row.appendChild(tag);
-                        });
-                        wrap.appendChild(row);
-                    };
-                    if (isLegacyResults(entry.results)) {
-                        Object.keys(entry.results).forEach((name) => addRow(entry.results[name] || {}, name));
-                    } else {
-                        addRow(entry.results, null);
-                    }
-                    if (wrap.children.length) li.appendChild(wrap);
+                    const row = document.createElement("div");
+                    row.className = "g-result-goat";
+
+                    entry.results.forEach((item) => {
+                        const isPos = /^positief|^positive/i.test(item.value);
+                        const tag = document.createElement("span");
+                        tag.className = "tag param-tag" + (isPos ? " is-positive" : "");
+                        const label = d.params[item.param] || item.param;
+                        tag.innerText = item.param === "other" ? item.value : `${label}: ${item.value}`;
+                        row.appendChild(tag);
+                    });
+
+                    wrap.appendChild(row);
+                    li.appendChild(wrap);
                 }
 
                 if (entry.note) {
@@ -961,7 +1046,7 @@ document.addEventListener("DOMContentLoaded", () => {
             alert(d.alertNoExport);
             return;
         }
-        const dataStr = JSON.stringify({ version: 1, entries: state.entries, planned: state.planned }, null, 2);
+        const dataStr = JSON.stringify({ version: 2, entries: state.entries, planned: state.planned }, null, 2);
         const blob = new Blob([dataStr], { type: "application/json" });
         const file = new File([blob], "flick_goats_backup.json", { type: "application/json" });
 
@@ -1053,10 +1138,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         $("g-lbl-which").innerText = d.which;
         $("g-lbl-date").innerText = d.date;
+        $("g-lbl-paste").innerText = d.pasteLabel;
+        dgzRawInput.placeholder = d.pastePlaceholder;
+        parseBtn.innerText = d.parseBtn;
+        addRowBtn.innerText = d.addRowBtn;
         $("g-lbl-figures").innerText = d.figures;
-        fecalFields.querySelectorAll("[data-param-label]").forEach((el) => {
-            const p = PARAMS.find((x) => x.key === el.dataset.paramLabel);
-            el.innerText = `${d.params[p.key]} (${p.unit})`;
+
+        fecalRowsEl.querySelectorAll(".g-fecal-row").forEach((row) => {
+            const sel = row.querySelector("select");
+            Array.from(sel.options).forEach((opt) => {
+                opt.text = d.params[opt.value] || opt.text;
+            });
+            row.querySelector("input").placeholder = d.resultPlaceholder;
         });
 
         $("g-lbl-kind").innerText = d.planKind;
@@ -1096,7 +1189,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* ---------- Start ---------- */
     buildChips();
-    buildFecalFields();
     resetForm();
     setMode("vet");
     let savedAnimal = "horse";

@@ -19,6 +19,12 @@
     --purple: #9b5de5;
     --export: var(--training);
     --danger: #ff5964;
+    --goat: #ff9f43;
+    --goat-soft: rgba(255, 159, 67, 0.15);
+    --fecal: #c084fc;
+    --fecal-dark: #a45ee8;
+    --fecal-ink: #1d0a2e;
+    --fecal-soft: rgba(192, 132, 252, 0.15);
 }
 
 * {
@@ -122,7 +128,7 @@ body {
     align-items: center;
 }
 
-.dot {
+.dot, .g-dot {
     width: 6px;
     height: 6px;
     border-radius: 999px;
@@ -131,7 +137,7 @@ body {
     cursor: pointer;
 }
 
-    .dot.active {
+    .dot.active, .g-dot.active {
         width: 16px;
         background: var(--training);
     }
@@ -431,7 +437,8 @@ details.more {
 }
 
 
-#last-export-info {
+#last-export-info,
+#g-last-export-info {
     margin-top: 8px;
     font-size: 0.78rem;
     color: var(--muted);
@@ -439,7 +446,8 @@ details.more {
     line-height: 1.4;
 }
 
-    #last-export-info strong {
+    #last-export-info strong,
+    #g-last-export-info strong {
         display: block;
         margin-top: 4px;
     }
@@ -684,4 +692,501 @@ details.more {
     background-color: var(--training);
     color: var(--training-ink);
     font-size: 1.05rem;
+}
+
+
+/* ===================================================================
+   Schakelaar Flicka / Bibber & Brittje
+   =================================================================== */
+body[data-animal="goats"] {
+    background: radial-gradient(circle at 85% -10%, rgba(255, 159, 67, 0.16), transparent 45%), var(--bg);
+    background-attachment: fixed;
+}
+
+/* Pager: twee pagina's naast elkaar, veeg om te wisselen */
+.pager {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+    .pager::-webkit-scrollbar {
+        display: none;
+    }
+
+.view {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Afbeeldingen bovenaan: Flicka | Bibber & Brittje */
+.animal-strip {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 0 14px;
+}
+
+.animal-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.animal-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 4px 2px;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.15;
+    opacity: 0.55;
+    transition: opacity 0.2s ease;
+}
+
+    .animal-btn.active {
+        opacity: 1;
+        color: var(--text);
+    }
+
+.animal-pic {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--border);
+    display: block;
+    flex-shrink: 0;
+    background: var(--surface-2);
+    transition: border-color 0.2s ease;
+}
+
+    .animal-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.animal-ph {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--muted);
+}
+
+.animal-btn.active[data-animal="horse"] .animal-pic {
+    border-color: var(--training);
+}
+
+.animal-btn.active[data-animal="goats"] .animal-pic {
+    border-color: var(--goat);
+}
+
+.pager-track {
+    height: 3px;
+    border-radius: 999px;
+    background: var(--border);
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.pager-thumb {
+    width: 50%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--training);
+    transition: background-color 0.2s ease;
+}
+
+body[data-animal="goats"] .pager-thumb {
+    background: var(--goat);
+}
+
+/* ===================================================================
+   Geiten
+   =================================================================== */
+.g-banner {
+    cursor: pointer;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 0 12px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    color: var(--muted);
+}
+
+.g-stats {
+    width: 100%;
+    max-width: 350px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.stat.s-vet .stat-num {
+    color: var(--zorg);
+}
+
+.stat.s-fecal .stat-num {
+    color: var(--fecal);
+}
+
+.stat.s-next .stat-num {
+    color: var(--yellow);
+}
+
+.stat.s-total .stat-num {
+    color: var(--yellow);
+}
+
+.stat.s-next.overdue .stat-num {
+    color: var(--danger);
+}
+
+.stat-unit {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-left: 2px;
+}
+
+/* Gepland */
+.g-upcoming {
+    width: 100%;
+    max-width: 350px;
+    margin-bottom: 14px;
+}
+
+.g-upcoming-list {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.g-up-empty {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.g-up-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--yellow);
+    border-radius: 12px;
+    padding: 10px 12px;
+    transition: box-shadow 0.2s ease;
+}
+
+    .g-up-item.overdue {
+        border-left-color: var(--danger);
+        background: linear-gradient(0deg, rgba(255, 89, 100, 0.08), rgba(255, 89, 100, 0.08)), var(--surface);
+    }
+
+    .g-up-item.being-edited {
+        box-shadow: 0 0 0 2px var(--yellow);
+    }
+
+.g-up-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.g-up-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.g-up-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.g-up-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+    .g-up-sub .when {
+        font-weight: 700;
+        color: var(--yellow);
+    }
+
+.g-up-item.overdue .g-up-sub .when {
+    color: var(--danger);
+}
+
+.g-up-note {
+    font-size: 0.8rem;
+    color: #cfdcde;
+    margin-top: 3px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.icon-btn.done-btn:hover {
+    color: var(--training);
+    border-color: rgba(74, 222, 128, 0.45);
+}
+
+/* Formulier geiten */
+#g-card[data-gmode="vet"] {
+    --mode: var(--zorg);
+    --mode-dark: var(--zorg-dark);
+    --mode-ink: var(--zorg-ink);
+    --mode-soft: var(--zorg-soft);
+}
+
+#g-card[data-gmode="fecal"] {
+    --mode: var(--fecal);
+    --mode-dark: var(--fecal-dark);
+    --mode-ink: var(--fecal-ink);
+    --mode-soft: var(--fecal-soft);
+}
+
+#g-card[data-gmode="plan"] {
+    --mode: var(--yellow);
+    --mode-dark: #e6b92f;
+    --mode-ink: #2b2200;
+    --mode-soft: var(--yellow-soft);
+}
+
+.g-tab {
+    flex: 1;
+    padding: 10px 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+}
+
+    .g-tab.active[data-gtab="vet"] {
+        background: var(--zorg);
+        color: var(--zorg-ink);
+    }
+
+    .g-tab.active[data-gtab="fecal"] {
+        background: var(--fecal);
+        color: var(--fecal-ink);
+    }
+
+    .g-tab.active[data-gtab="plan"] {
+        background: var(--yellow);
+        color: #2b2200;
+    }
+
+.g-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+}
+
+.goat-chips {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.goat-chip {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 8px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+    .goat-chip:has(input:checked) {
+        border-color: var(--mode);
+        background: var(--mode-soft);
+    }
+
+    .goat-chip input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: var(--mode);
+    }
+
+.g-fecal-goat {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.g-fecal-title {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.g-fecal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.g-param {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+    .g-param label {
+        font-size: 0.68rem;
+        color: var(--muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .g-param input {
+        width: 100%;
+        padding: 9px 10px;
+        font-size: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-family: inherit;
+        background-color: var(--bg);
+        color: var(--text);
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+        .g-param input:focus {
+            outline: none;
+            border-color: var(--mode);
+        }
+
+#g-card .field {
+    margin-bottom: 14px;
+}
+
+/* Historiek geiten */
+.g-filter {
+    flex: 1;
+    padding: 9px 4px;
+    font-size: 0.85rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+    .g-filter.active[data-gfilter="all"] {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+    }
+
+    .g-filter.active[data-gfilter="vet"] {
+        background: var(--zorg);
+        color: var(--zorg-ink);
+        border-color: var(--zorg);
+    }
+
+    .g-filter.active[data-gfilter="fecal"] {
+        background: var(--fecal);
+        color: var(--fecal-ink);
+        border-color: var(--fecal);
+    }
+
+.history-item.g-vet {
+    border-left-color: var(--zorg);
+    background: linear-gradient(0deg, var(--zorg-soft), var(--zorg-soft)), var(--surface);
+}
+
+.history-item.g-fecal {
+    border-left-color: var(--fecal);
+    background: linear-gradient(0deg, var(--fecal-soft), var(--fecal-soft)), var(--surface);
+}
+
+.badge.g-vet {
+    background: var(--zorg);
+    color: var(--zorg-ink);
+}
+
+.badge.g-fecal {
+    background: var(--fecal);
+    color: var(--fecal-ink);
+}
+
+.tag.goat-tag {
+    background-color: var(--goat-soft);
+    color: var(--goat);
+}
+
+.tag.param-tag {
+    background-color: var(--fecal-soft);
+    color: #d8b4fe;
+}
+
+.g-results {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.g-result-goat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.g-result-name {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--goat);
+    min-width: 62px;
 }

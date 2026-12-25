@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const I18N = {
         nl: {
             locale: "nl-NL",
-            version: "Versie 1.8",
+            version: "Versie 1.9",
             switchBtn: "EN",
             switchTitle: "Switch to English",
             thisWeek: "Deze week",
@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         en: {
             locale: "en-GB",
-            version: "Version 1.8",
+            version: "Version 1.9",
             switchBtn: "NL",
             switchTitle: "Wissel naar Nederlands",
             thisWeek: "This week",

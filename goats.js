@@ -68,13 +68,13 @@ document.addEventListener("DOMContentLoaded", () => {
             figures: "Uitslag mengstaal",
             mixedSample: "Mengstaal",
             params: {
-                strongyles: "Strongyliden",
-                oocysten: "Oöcysten",
-                eimeria_ni: "Eimeria ninakohlyakimovae",
-                eimeria_sp: "Eimeria sp.",
+                strongyles: "Maag-darmwormen (Strongyliden)",
+                oocysten: "Coccidiën - totaal (Oöcysten)",
+                eimeria_ni: "Coccidiën - schadelijke soort (Eimeria ninakohlyakimovae)",
+                eimeria_sp: "Coccidiën - soort niet bepaald (Eimeria sp.)",
                 longworm: "Longwormen (Baermann)",
                 fasciola: "Leverbot (Fasciola)",
-                nematodirus: "Nematodirus",
+                nematodirus: "Darmworm (Nematodirus)",
                 tapeworm: "Lintworm",
                 other: "Anders"
             },

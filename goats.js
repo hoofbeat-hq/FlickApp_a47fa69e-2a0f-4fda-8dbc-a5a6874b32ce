@@ -279,47 +279,19 @@ document.addEventListener("DOMContentLoaded", () => {
     let editing = null;
     let animal = "horse";
 
-    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const uid = () => FlickAppCore.createId();
 
     function normalize(raw) {
-        const r = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
-        const entries = Array.isArray(r.entries) ? r.entries.filter((e) => e && typeof e === "object") : [];
-        const planned = Array.isArray(r.planned) ? r.planned.filter((p) => p && typeof p === "object") : [];
-        entries.forEach((e) => {
-            if (!e.id) e.id = uid();
-            if (!Array.isArray(e.goats)) e.goats = [];
-            if (e.type === "fecal" && !Array.isArray(e.results)) e.results = [];
-        });
-        planned.forEach((p) => { if (!p.id) p.id = uid(); });
-        return { entries, planned, settings: r.settings && typeof r.settings === "object" ? r.settings : {} };
+        return FlickAppCore.normalizeGoats(raw);
     }
 
     const snapshot = () => ({ version: 2, entries: state.entries, planned: state.planned, settings: state.settings });
 
     /* ---------- Datumhulpjes ---------- */
-    function todayStr() {
-        const now = new Date();
-        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-        return now.toISOString().slice(0, 10);
-    }
-    function daysUntil(dateStr) {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const d = new Date(dateStr + "T00:00:00");
-        return Math.round((d - today) / 86400000);
-    }
-    function daysSince(iso) {
-        const d = new Date(iso);
-        d.setHours(0, 0, 0, 0);
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        return Math.round((today - d) / 86400000);
-    }
-    function toLocalDateStr(iso) {
-        const d = new Date(iso);
-        if (isNaN(d)) return "";
-        return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    }
+    const todayStr = () => FlickAppCore.todayIso();
+    const daysUntil = (dateStr) => FlickAppCore.daysUntil(dateStr);
+    const daysSince = (iso) => FlickAppCore.daysSince(iso);
+    const toLocalDateStr = (iso) => FlickAppCore.toLocalDateIso(iso);
     const fmtDate = (iso) => {
         const d = new Date(iso);
         return isNaN(d) ? "" : d.toLocaleDateString(locale());
@@ -700,7 +672,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function deleteEntry(id) {
         if (!ensureLoaded() || !confirm(dict().confirmDeleteEntry)) return;
-        state.entries = state.entries.filter((e) => e.id !== id);
+        state.entries = FlickAppCore.removeItem(state.entries, id);
         const wasEditing = editing && editing.kind === "entry" && editing.id === id;
         persist();
         if (wasEditing) exitEdit(); else renderAll();
@@ -708,7 +680,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function deletePlan(id) {
         if (!ensureLoaded() || !confirm(dict().confirmDeletePlan)) return;
-        state.planned = state.planned.filter((p) => p.id !== id);
+        state.planned = FlickAppCore.removeItem(state.planned, id);
         const wasEditing = editing && editing.kind === "plan" && editing.id === id;
         persist();
         if (wasEditing) exitEdit(); else renderAll();
@@ -752,7 +724,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (idx === -1) { exitEdit(); return; }
             entry.id = editing.id;
             entry.created = state.entries[idx].created || new Date().toISOString();
-            state.entries[idx] = entry;
+            state.entries = FlickAppCore.upsertItem(state.entries, entry);
             persist();
             exitEdit();
             return;

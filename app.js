@@ -468,11 +468,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function normalize(raw) {
-        if (Array.isArray(raw)) return { history: raw, settings: {} };
-        if (raw && typeof raw === "object") {
-            return { history: Array.isArray(raw.history) ? raw.history : [], settings: raw.settings || {} };
-        }
-        return { history: [], settings: {} };
+        return FlickAppCore.normalizeHorse(raw);
     }
 
     const entryKey = (e) =>
@@ -548,8 +544,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             const old = JSON.parse(localStorage.getItem("activityHistory") || "[]");
             if (Array.isArray(old) && old.length) {
-                const seen = new Set(data.history.map(entryKey));
-                data.history.push(...old.filter((e) => !seen.has(entryKey(e))));
+                data.history = FlickAppCore.mergeUnique(data.history, old, entryKey);
             }
         } catch (e) { /* ongeldige oude data negeren */ }
         const oldLang = localStorage.getItem("flickapp_lang");
@@ -824,11 +819,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const selectedDate = new Date(datePicker.value + "T12:00:00");
-        const todayLocal = new Date();
-        todayLocal.setMinutes(todayLocal.getMinutes() - todayLocal.getTimezoneOffset());
-        const todayStr = todayLocal.toISOString().slice(0, 10);
 
-        if (datePicker.value > todayStr) {
+        if (datePicker.value > FlickAppCore.todayIso()) {
             alert(dict.alertFutureDate);
             return;
         }

@@ -95,6 +95,7 @@
     }
 
     return {
+        version: "1.10",
         createId,
         todayIso,
         daysUntil,
